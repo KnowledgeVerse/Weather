@@ -1,0 +1,36 @@
+# Reference folders (Local reference only)
+_reference/
+.reference/
+.dots/
+
+# Lightning Database (Disabled to prevent hosting bloat)
+database/*.sqlite
+*.sqlite
+
+# Secrets & Deployment Packages (Never push to GitHub)
+api/imd_credentials.php
+api/db_config.php
+api/db_config_lightning.php
+data/nova_credentials.json
+*credentials*
+weatherx_hostinger_deploy.zip
+*.zip
+
+# Runtime Data Caches, Archives & Logs
+data/archives/
+data/cache/
+data/deepmind_cache/
+data/dwr/
+data/model_cache/
+data/raster_cache/
+data/.last_ildn_sync
+*.log
+
+# Local Tooling & Scratch
+.agents/
+.vscode/
+__pycache__/
+scratch/
+cmd.txt
+*.bak
+*.tmp

@@ -1,0 +1,1109 @@
+/* ============================================================================
+   WeatherX V3: Model Cloud/Rain Timeline, Airport Panel (VOMD Style),
+   10-Day OGIMET Station History Dock, Wind Compass Card & India Analyzer
+   ============================================================================ */
+
+/* 1. CLOUD FORECAST TIMELINE & MODEL BAR */
+#wxCloudTimelineBar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1180;
+  background: rgba(11, 17, 32, 0.95);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 14px;
+  padding: 8px 14px;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.68);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#wxCloudTimelineBar.open {
+  display: flex;
+}
+
+.wxcld-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wxcld-play-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wxcld-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(249, 115, 22, 0.65);
+  background: linear-gradient(135deg, #ea580c, #dc2626);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.wxcld-time-badge {
+  background: #d97706;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.wxcld-model-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(30, 41, 59, 0.85);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wxcld-pill {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wxcld-pill.active {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.wxcld-legend-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.wxcld-legend-bar span {
+  padding: 2px 6px;
+}
+
+.wxcld-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wxcld-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: #f59e0b;
+}
+
+.wxcld-days-strip {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #94a3b8;
+  padding: 0 4px;
+}
+
+/* 2. RIGHT-SIDE AIRPORT INTELLIGENCE SIDEBAR (VOMD - IXM STYLE) */
+#wxAirportSidebar {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  width: 415px;
+  max-width: 96vw;
+  z-index: 1270;
+  background: rgba(17, 24, 39, 0.98);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(245, 158, 11, 0.38);
+  box-shadow: -14px 0 42px rgba(0, 0, 0, 0.72);
+  color: #f8fafc;
+  display: none;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Inter', sans-serif;
+}
+
+#wxAirportSidebar.open {
+  display: flex;
+  transform: translateX(0);
+}
+
+.wxap-hdr {
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wxap-code {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.4px;
+}
+
+.wxap-sub {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.wxap-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(15, 23, 42, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wxap-tab {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.wxap-tab.active {
+  background: #7c3f28;
+  border-color: #d97706;
+  color: #fff;
+}
+
+.wxap-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wxap-minimap {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  background: #0b1120;
+}
+
+.wxap-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wxap-kv-list {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.wxap-rwy-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.wxap-cat-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+.wxap-cat-VFR  { background: #16a34a; color: #fff; }
+.wxap-cat-MVFR { background: #2563eb; color: #fff; }
+.wxap-cat-IFR  { background: #dc2626; color: #fff; }
+.wxap-cat-LIFR { background: #c026d3; color: #fff; }
+
+.wxap-metar-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.wxap-raw-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: #7dd3fc;
+  background: #020617;
+  padding: 6px 8px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+.wxap-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.wxap-action-btn {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wxap-action-btn:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+/* 3. 10-DAY OGIMET STATION HISTORY DOCK & COMPASS CARD */
+#wxStationHistoryDock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1230;
+  background: rgba(11, 17, 32, 0.98);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.72);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  display: none;
+  flex-direction: column;
+}
+
+#wxStationHistoryDock.open {
+  display: flex;
+}
+
+.wxst-body {
+  display: flex;
+  align-items: stretch;
+  height: 304px;
+}
+
+#wxStationHoverCard {
+  position: fixed;
+  z-index: 1295;
+  bottom: 325px;
+  left: 90px;
+  width: 440px;
+  max-width: calc(100vw - 28px);
+  background: rgba(31, 41, 55, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+  display: none;
+  gap: 14px;
+  align-items: center;
+  pointer-events: none;
+}
+
+#wxStationHoverCard.visible {
+  display: flex;
+}
+
+.wxst-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.wxst-tile {
+  border-radius: 7px;
+  padding: 5px 7px;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.wxst-tile small {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* 4. ALL-INDIA SYNOP & PHENOMENA RAW ANALYZER MODAL */
+#wxIndiaAnalyzerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.90);
+  backdrop-filter: blur(14px);
+  display: none;
+  flex-direction: column;
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+}
+
+#wxIndiaAnalyzerModal.open {
+  display: flex;
+}
+
+.wxinz-hdr {
+  padding: 12px 20px;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wxinz-body {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 20px 24px;
+}
+
+.wxinz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.wxinz-table th {
+  position: sticky;
+  top: 0;
+  padding: 7px 8px;
+  font-weight: 800;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #0f172a;
+}
+
+.wxinz-table td {
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0f172a;
+  text-align: center;
+}
+
+.wxinz-table tr:hover td {
+  background: #1e293b;
+}
+
+.wxinz-phen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wxinz-phen-card {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.wxinz-phen-card .cnt {
+  font-size: 20px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.wxinz-phen-card .lbl {
+  font-size: 10.5px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* 5. INTERACTIVE TOP-BAR SYNOP/METAR EXPANDABLE PILL */
+#btnTopSynopAnalyzer.wx-top-synop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  background: rgba(22, 163, 74, 0.2);
+  color: #dcfce7;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+#btnTopSynopAnalyzer.wx-top-synop-btn .wx-syn-full {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.28s ease, opacity 0.22s ease;
+  color: #86efac;
+  font-size: 10.5px;
+}
+#btnTopSynopAnalyzer.wx-top-synop-btn:hover .wx-syn-full,
+#btnTopSynopAnalyzer.wx-top-synop-btn.expanded .wx-syn-full {
+  max-width: 260px;
+  opacity: 1;
+}
+#btnTopSynopAnalyzer.wx-top-synop-btn:hover {
+  background: rgba(22, 163, 74, 0.34);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+}
+
+/* 6. WINDY BOTTOM-RIGHT CONTROL SUITE & OVERFLOW MENU */
+#wxWindyBottomDockWrap {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1170;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  color: #f8fafc;
+  pointer-events: none;
+  transition: bottom 0.25s ease, opacity 0.22s ease, transform 0.22s ease;
+}
+#wxWindyBottomDockWrap > * {
+  pointer-events: auto;
+}
+#wxWindyBottomDockWrap.dock-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+#wxWindyBottomDockWrap.dock-hidden > * {
+  pointer-events: none;
+}
+
+.wxwb-micro-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+}
+.wxwb-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.wxwb-switch-dot {
+  width: 24px;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.45);
+  position: relative;
+  transition: background 0.18s ease;
+}
+.wxwb-switch-dot::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+}
+.wxwb-switch.on .wxwb-switch-dot {
+  background: #d97706;
+}
+.wxwb-switch.on .wxwb-switch-dot::after {
+  transform: translateX(11px);
+}
+
+.wxwb-util-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(51, 56, 62, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 999px;
+  padding: 2px 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+.wxwb-util-btn {
+  background: transparent;
+  border: none;
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.wxwb-util-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.wxwb-main-card {
+  background: rgba(52, 56, 60, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 7px 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 315px;
+  max-width: 96vw;
+}
+
+.wxwb-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.wxwb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+}
+.wxwb-icon-btn .wxwb-lbl {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  transition: max-width 0.24s ease, opacity 0.18s ease, margin-left 0.18s ease;
+}
+.wxwb-icon-btn:hover .wxwb-lbl,
+.wxwb-main-card.labels-expanded .wxwb-icon-btn .wxwb-lbl {
+  max-width: 110px;
+  opacity: 1;
+  margin-left: 5px;
+}
+.wxwb-icon-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+.wxwb-icon-btn.active {
+  background: #d97706;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(217, 119, 6, 0.5);
+}
+
+.wxwb-row2, .wxwb-row3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wxwb-metric-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.wxwb-metric-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+.wxwb-metric-btn.active {
+  background: #d97706;
+  color: #fff;
+}
+
+.wxwb-model-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(34, 38, 42, 0.88);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 2px 4px;
+}
+.wxwb-model-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.wxwb-model-btn.active {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.wxwb-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.14);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.wxwb-legend-unit {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 2px 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.wxwb-legend-bar {
+  flex: 1;
+  display: flex;
+}
+.wxwb-legend-bar span {
+  flex: 1;
+  text-align: center;
+  padding: 2px 3px;
+  color: #020617;
+}
+
+/* Overflow Drawer (...) */
+#wxWindyMoreMenu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 8px;
+  width: 268px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: rgba(54, 58, 63, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 10px 0;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.72);
+  display: none;
+  flex-direction: column;
+}
+#wxWindyMoreMenu.open {
+  display: flex;
+}
+.wxwmm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.wxwmm-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+.wxwmm-item.active .wxwmm-ico {
+  background: #d97706;
+  color: #fff;
+}
+.wxwmm-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-right: 10px;
+}
+.wxwmm-sub {
+  padding: 5px 14px 5px 46px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wxwmm-sub:hover {
+  background: rgba(255,255,255,0.07);
+}
+.wxwmm-sub.active {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+/* On-Map Station Value Badges */
+.wx-st-map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
+  border: 1.5px solid rgba(255,255,255,0.85);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 7. MINIMIZED INTERACTIVE ORB POINT FOR BOTTOM HUD */
+#wxwbMinimizedOrb {
+  position: fixed;
+  z-index: 1175;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.72);
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6), 0 0 14px rgba(245, 158, 11, 0.25);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+#wxwbMinimizedOrb:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.45);
+}
+.wxwb-orb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+/* 8. TOP-LEFT WINDY SEARCH BAR & 8-ACTION LOCATION CONTEXT CARD */
+#wxSearchBarWrap {
+  position: fixed;
+  top: 94px;
+  left: 14px;
+  z-index: 1095;
+  width: 306px;
+  max-width: calc(100vw - 28px);
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  color: #f8fafc;
+}
+.wxsb-input-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 5px 11px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+.wxsb-input-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.wxsb-input-pill input::placeholder {
+  color: #64748b;
+  font-weight: 500;
+}
+.wxsb-icon-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 13px;
+  border-radius: 50%;
+}
+.wxsb-icon-btn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0284c7;
+}
+.wxsb-dropdown {
+  margin-top: 6px;
+  background: rgba(52, 56, 61, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+.wxsb-dropdown.open {
+  display: flex;
+}
+.wxsb-filter-row {
+  display: flex;
+  gap: 5px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10.5px;
+  flex-wrap: wrap;
+}
+.wxsb-flt-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: none;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wxsb-flt-pill.active {
+  background: #d97706;
+  color: #fff;
+}
+.wxsb-results {
+  max-height: 210px;
+  overflow-y: auto;
+}
+.wxsb-res-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.wxsb-res-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.wxsb-ctx-card {
+  padding: 10px 12px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.wxsb-ctx-card.open {
+  display: flex;
+}
+.wxsb-ctx-meta {
+  font-size: 11.5px;
+  color: #e2e8f0;
+  padding: 4px 2px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wxsb-ctx-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.wxsb-ctx-action:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+.wxsb-ctx-action i, .wxsb-ctx-action span.wxsb-ico {
+  width: 18px;
+  text-align: center;
+  color: #fde047;
+  font-size: 13px;
+}
+#wxSunMoonPopover, #wxWindyPickerTooltip {
+  position: fixed;
+  z-index: 1298;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  display: none;
+}
+
+/* 9. AVIATION, MARINE & OVERLAND ROUTE PLANNER DOCK */
+#wxRoutePlannerDock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1240;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: 'Inter', sans-serif;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 -16px 46px rgba(0, 0, 0, 0.68);
+  border-top: 2px solid #991b1b;
+}
+#wxRoutePlannerDock.open {
+  display: flex;
+}
+.wxrp-body {
+  display: flex;
+  align-items: stretch;
+  height: 224px;
+  background: #f8fafc;
+}
+.wxrp-left-summary {
+  width: 175px;
+  flex-shrink: 0;
+  background: #e2e8f0;
+  border-right: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.wxrp-close-btn {
+  position: absolute;
+  top: -16px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.wxrp-canvas-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  background: #f8fafc;
+}
+.wxrp-footer {
+  background: #991b1b;
+  color: #fff;
+  padding: 5px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wxrp-mode-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.wxrp-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.wxrp-mode-btn.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+

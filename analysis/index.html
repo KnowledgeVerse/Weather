@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWFC WeatherX — Advanced Meteorological & Atmospheric Intelligence Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="analysis_style.css">
+  <!-- Chart.js for High-Fidelity Meteorological Meteograms -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="analysis-container">
+    <!-- Top Bar Navigation -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <span class="brand-icon">⚡</span>
+        <div>
+          <h1 class="brand-title">SWFC WeatherX Intelligence Suite</h1>
+          <p class="brand-subtitle">High-Resolution Multi-Parameter Meteorological Analytics & Sounding Profiler</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- City Selector -->
+        <select id="citySelect" class="city-select" title="Select Indian City / Station"></select>
+
+        <!-- Custom Coordinate Inputs -->
+        <div class="coord-group">
+          <input type="number" id="inputLat" class="coord-input" step="0.01" value="28.61" placeholder="Lat">
+          <input type="number" id="inputLon" class="coord-input" step="0.01" value="77.21" placeholder="Lon">
+          <button type="button" id="btnFetchCoord" class="btn-fetch">Analyze</button>
+        </div>
+
+        <!-- Return to Main Map -->
+        <a href="../India.html" class="nav-back-btn">
+          <span>🗺️</span> Return to India Weather Map
+        </a>
+      </div>
+    </header>
+
+    <!-- Location Banner -->
+    <div style="margin-bottom:18px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 id="displayLocation" style="font-size:24px; font-weight:800; color:#fff;">New Delhi (NCR)</h2>
+        <span id="displayCoords" style="font-size:12px; color:#38bdf8; font-weight:600;">28.6139°N, 77.2090°E</span>
+      </div>
+      <div>
+        <span style="font-size:11px; color:#94a3b8; background:rgba(30,41,59,0.7); padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.08);">Source: Open-Meteo High-Resolution NWP Matrix & Sounding</span>
+      </div>
+    </div>
+
+    <!-- Overview Key Metrics Grid -->
+    <section class="metrics-grid">
+      <div class="metric-card" style="--card-accent: #f97316;">
+        <div class="metric-label">
+          <span>Air Temperature</span>
+          <span>🌡️</span>
+        </div>
+        <div id="valTemp" class="metric-val">--°C</div>
+        <div id="subTemp" class="metric-sub">Dew Point: --°C | RH: --%</div>
+      </div>
+
+      <div class="metric-card" style="--card-accent: #10b981;">
+        <div class="metric-label">
+          <span>Surface & Upper Wind</span>
+          <span>💨</span>
+        </div>
+        <div id="valWind" class="metric-val">-- km/h</div>
+        <div id="subWind" class="metric-sub">Gusts: -- km/h (10m)</div>
+      </div>
+
+      <div class="metric-card" style="--card-accent: #c084fc;">
+        <div class="metric-label">
+          <span>Surface Pressure (MSLP)</span>
+          <span>⭕</span>
+        </div>
+        <div id="valPressure" class="metric-val">-- hPa</div>
+        <div id="subPressure" class="metric-sub">Isobaric Sea-Level Gradient</div>
+      </div>
+
+      <div class="metric-card" style="--card-accent: #38bdf8;">
+        <div class="metric-label">
+          <span>Atmospheric Instability</span>
+          <span>⛈️</span>
+        </div>
+        <div id="valInstability" class="metric-val">-- J/kg</div>
+        <div id="subInstability" class="metric-sub">CAPE Convective Potential</div>
+      </div>
+    </section>
+
+    <!-- Main Chart Section: Meteogram & Vertical Sounding Profiler -->
+    <div class="charts-grid">
+      <!-- 72h Meteogram -->
+      <div class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title"><span>📈</span> 72-Hour Comprehensive Meteogram</h3>
+            <p class="panel-sub">Temperature, Dew Point Trend & Hourly Rain QPF</p>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chartMeteogram"></canvas>
+        </div>
+      </div>
+
+      <!-- Vertical Sounding Profiler -->
+      <div class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title"><span>📊</span> Atmospheric Sounding</h3>
+            <p class="panel-sub">Vertical Pressure Levels (1000hPa - 200hPa)</p>
+          </div>
+        </div>
+        <div class="sounding-levels" id="soundingProfileContainer">
+          <div style="color:#94a3b8; padding:12px;">Loading vertical sounding profile...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Charts: Wind Speed Profile & Pressure Trend -->
+    <div class="charts-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title"><span>🌪️</span> Wind & Gusts Velocity Profile</h3>
+            <p class="panel-sub">10m Speed, 80m Upper Wind & 10m Gusts</p>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chartWind"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title"><span>⏱️</span> Surface Barometric Pressure (MSLP)</h3>
+            <p class="panel-sub">Synoptic Isobaric Pressure Tendency</p>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="chartPressure"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Meteorological Data Table -->
+    <section class="data-table-container">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title"><span>📋</span> Hourly Meteorological Table</h3>
+          <p class="panel-sub">Detailed 36-Hour Time-Series Observations & Predictions</p>
+        </div>
+        <button type="button" class="export-btn" onclick="AnalysisEngine.exportCSV()">📥 Export CSV</button>
+      </div>
+      <table class="meteo-table">
+        <thead>
+          <tr>
+            <th>Time (IST)</th>
+            <th>Temp</th>
+            <th>Dew Point</th>
+            <th>Humidity</th>
+            <th>Wind 10m</th>
+            <th>Gusts</th>
+            <th>MSLP</th>
+            <th>Rain</th>
+            <th>Cloud Cover</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="9" style="text-align:center; padding:16px; color:#94a3b8;">Fetching latest meteorological data...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         ALL-INDIA 717 CITIES METEOROLOGICAL RANKINGS
+    ════════════════════════════════════════════════════════ -->
+    <section id="rankings" class="rankings-container">
+      <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
+        <div>
+          <h3 class="panel-title"><span>🏆</span> All-India 717 Cities Meteorological Rankings</h3>
+          <p class="panel-sub">Live spatial observations & predictions across all 36 States & Union Territories</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="rankStateSelect" class="city-select" style="font-size:12px; padding:6px 10px;">
+            <option value="">All States & UTs (36)</option>
+          </select>
+          <input type="text" id="rankSearchInput" class="coord-input" style="width:160px; padding:6px 10px;" placeholder="🔍 Search city...">
+          <button type="button" class="export-btn" onclick="AnalysisEngine.exportRankingsCSV()">📥 Export Rankings CSV</button>
+        </div>
+      </div>
+
+      <!-- Rankings Metric Tabs -->
+      <div class="ranking-tabs">
+        <button type="button" class="rank-tab active" data-metric="temp_hottest">♨️ Hottest Cities (Max °C)</button>
+        <button type="button" class="rank-tab" data-metric="temp_coldest">❄️ Coldest Cities (Min °C)</button>
+        <button type="button" class="rank-tab" data-metric="wind_speed">🌪️ Windiest Cities (km/h)</button>
+        <button type="button" class="rank-tab" data-metric="wind_gusts">🚩 Storm Gusts (km/h)</button>
+        <button type="button" class="rank-tab" data-metric="rain_heavy">🌧️ Wettest Cities (Rain mm)</button>
+        <button type="button" class="rank-tab" data-metric="cape">⛈️ Severe Convective (CAPE)</button>
+        <button type="button" class="rank-tab" data-metric="mslp_low">🌀 Lowest Pressure (Low MSLP)</button>
+        <button type="button" class="rank-tab" data-metric="vis_fog">🌁 Fog & Low Visibility</button>
+      </div>
+
+      <!-- Top 3 Podium Highlights -->
+      <div class="podium-grid" id="rankPodiumGrid"></div>
+
+      <!-- Full Filterable Rankings Table -->
+      <table class="meteo-table" style="margin-top:16px;">
+        <thead>
+          <tr>
+            <th style="width:60px;">Rank</th>
+            <th>City / Station</th>
+            <th>State / UT</th>
+            <th>Primary Metric</th>
+            <th>Temperature</th>
+            <th>Wind 10m</th>
+            <th>Surface MSLP</th>
+            <th>Condition / Status</th>
+          </tr>
+        </thead>
+        <tbody id="rankTableBody">
+          <tr><td colspan="8" style="text-align:center; padding:18px; color:#94a3b8;">Computing All-India 717 Cities Rankings...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script src="analysis_engine.js"></script>
+</body>
+</html>

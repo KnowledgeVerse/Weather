@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather X — Master Meteorological & Doppler Radar Portal</title>
+    <meta name="description" content="Weather X - Comprehensive All-India and Bihar Real-Time Weather Intelligence, Doppler Radar, Satellite CTT, NWP Model Forecasts, 3D Atmospheric Viewer, and Live Lightning Tracking." />
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <!-- html2canvas for Map Image Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Hybrid Deployment Config & API Bridge (Hostinger + Cloudflare/GitHub) -->
+    <script src="js/deploy_config.js?v=20261218_104050"></script>
+    <script src="js/api_bridge.js?v=20261218_104050"></script>
+    
+    <!-- Hybrid Deployment Config & API Bridge (Hostinger + Cloudflare/GitHub) -->
+    <script src="js/deploy_config.js?v=20261215_135442"></script>
+    <script src="js/api_bridge.js?v=20261215_135442"></script>
+    
+    <!-- Main Project CSS -->
+    <link rel="stylesheet" href="css/style.css?v=20261218_104050" />
+    
+    <style>
+      :root {
+        --accent: #f59e0b;
+        --accent2: #d97706;
+        --accent-glow: rgba(245, 158, 11, 0.35);
+        --blue: #3b82f6;
+        --red: #ef4444;
+        --yellow: #f59e0b;
+        --green: #10b981;
+        --card-bg: rgba(255, 255, 255, 0.90);
+        --shadow: 0 4px 24px rgba(245, 158, 11, 0.12);
+      }
+      body {
+        font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      /* ─── HAMBURGER BUTTON (UNIVERSAL SIDEBAR) ─── */
+      .hamburger-btn {
+        position: fixed;
+        top: 10px;
+        left: 14px;
+        z-index: 1100;
+        width: 42px;
+        height: 42px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        color: #fff;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        transition: all 0.25s ease;
+      }
+      .hamburger-btn:hover {
+        background: rgba(245, 158, 11, 0.25);
+        border-color: #f59e0b;
+        color: #f59e0b;
+        transform: scale(1.08);
+      }
+
+      /* ─── LIVE BADGE & PULSE ─── */
+      .badge-live-pulse {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(239, 68, 68, 0.2);
+        border: 1px solid rgba(239, 68, 68, 0.5);
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ef4444;
+      }
+      .dot-pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+        animation: pulseLive 1.4s infinite;
+      }
+      @keyframes pulseLive {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+        70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      }
+
+      /* ─── DARK MODE ─── */
+      body.dark-mode {
+        background-color: #0b0f19;
+        color: #e2e8f0;
+        --card-bg: rgba(15, 23, 42, 0.92);
+        --shadow: 0 6px 30px rgba(0,0,0,0.5);
+      }
+      body.dark-mode .stat-card,
+      body.dark-mode .chart-card,
+      body.dark-mode .filter-panel,
+      body.dark-mode .results-section {
+        background: var(--card-bg);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #e2e8f0;
+      }
+      body.dark-mode input,
+      body.dark-mode select,
+      body.dark-mode .multi-select-btn,
+      body.dark-mode .multi-select-dropdown {
+        background: #1e293b;
+        color: #fff;
+        border-color: #334155;
+      }
+      body.dark-mode .results-table th {
+        background: #1e293b;
+        color: #94a3b8;
+        border-bottom-color: #334155;
+      }
+      body.dark-mode .results-table td {
+        border-bottom-color: #1e293b;
+        color: #cbd5e1;
+      }
+      body.dark-mode .results-table tbody tr:hover {
+        background: rgba(245, 158, 11, 0.06);
+      }
+      body.dark-mode .modal-box {
+        background: #0f172a;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.15);
+      }
+
+      /* ─── MAIN LAYOUT ─── */
+      .lr-main {
+        max-width: 100% !important;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 24px 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-sizing: border-box;
+      }
+      .lr-main.wide-layout {
+        max-width: 100% !important;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      /* ─── STAT CARDS ─── */
+      .stat-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .stat-card {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+        overflow: hidden;
+        border-left: 5px solid #f59e0b;
+        transition: transform 0.2s, box-shadow 0.2s;
+        backdrop-filter: blur(8px);
+      }
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px var(--accent-glow);
+      }
+      .stat-card.red    { border-left-color: var(--red); }
+      .stat-card.yellow { border-left-color: var(--yellow); }
+      .stat-card.green  { border-left-color: var(--green); }
+      .stat-card.blue   { border-left-color: var(--blue); }
+      .stat-num {
+        font-size: 2.1rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #0f172a;
+        letter-spacing: -1px;
+      }
+      body.dark-mode .stat-num { color: #f8fafc; }
+      .stat-card.red .stat-num    { color: var(--red); }
+      .stat-card.yellow .stat-num { color: var(--yellow); }
+      .stat-card.green .stat-num  { color: var(--green); }
+      .stat-card.blue .stat-num   { color: var(--blue); }
+      .stat-label {
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .stat-icon {
+        font-size: 2.2rem;
+        opacity: 0.14;
+        position: absolute;
+        right: 18px;
+        top: 16px;
+      }
+
+      /* ─── CALENDAR HEATMAP ─── */
+      .cal-heatmap-wrap { overflow-x: auto; padding-bottom: 8px; }
+      .btn-wr {
+        background: rgba(245, 158, 11, 0.15);
+        color: #d97706;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        font-weight: 700;
+        transition: all 0.2s ease;
+      }
+      .btn-wr:hover {
+        background: #f59e0b;
+        color: #fff;
+      }
+      body.dark-mode .btn-wr {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fbbf24;
+      }
+
+      /* Calendar range selection styles */
+      .cal-cell-range-start {
+        box-shadow: 0 0 0 3px #3b82f6, 0 0 10px rgba(59, 130, 246, 0.7) !important;
+        transform: scale(1.1) !important;
+        z-index: 5 !important;
+      }
+      .cal-cell-range-end {
+        box-shadow: 0 0 0 3px #10b981, 0 0 10px rgba(16, 185, 129, 0.7) !important;
+        transform: scale(1.1) !important;
+        z-index: 5 !important;
+      }
+      .cal-cell-in-range {
+        outline: 2px solid #f59e0b !important;
+        outline-offset: -2px !important;
+        position: relative;
+      }
+      .cal-cell-in-range::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(245, 158, 11, 0.25);
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .custom-date-highlight {
+        border-color: #f59e0b !important;
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.4) !important;
+      }
+
+      /* ─── CHARTS ROW ─── */
+      .charts-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+      }
+      .chart-card {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0,0,0,0.05);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .chart-card h3 {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #334155;
+      }
+      body.dark-mode .chart-card h3 { color: #f1f5f9; }
+      .chart-card h3 i { color: #f59e0b; }
+      .chart-container {
+        flex: 1;
+        position: relative;
+        min-height: 220px;
+      }
+
+      /* Action buttons for charts */
+      .btn-action {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        transition: all 0.2s ease;
+        z-index: 5;
+      }
+      .btn-action:hover {
+        background: #f59e0b;
+        color: #fff;
+        border-color: #f59e0b;
+        transform: scale(1.05);
+      }
+      body.dark-mode .btn-action {
+        background: #1e293b;
+        color: #94a3b8;
+        border-color: #334155;
+      }
+      body.dark-mode .btn-action:hover {
+        background: #f59e0b;
+        color: #000;
+      }
+
+      /* ─── SWITCHES & PILLS ─── */
+      .mode-switch { position: relative; display: inline-block; width: 34px; height: 18px; margin: 0; }
+      .mode-switch input { opacity: 0; width: 0; height: 0; }
+      .mode-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 18px; }
+      .mode-slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; transition: .3s; border-radius: 50%; }
+      .mode-switch input:checked + .mode-slider { background-color: #10b981; }
+      .mode-switch input:checked + .mode-slider:before { transform: translateX(16px); }
+
+      /* Season Buttons */
+      .season-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      }
+      #seasonWinter { background: #e0f2fe; color: #0284c7; border-color: #bae6fd; }
+      #seasonPreMonsoon { background: #ffedd5; color: #ea580c; border-color: #fed7aa; }
+      #seasonMonsoon { background: #dbeafe; color: #2563eb; border-color: #bfdbfe; }
+      #seasonPostMonsoon { background: #fef08a; color: #a16207; border-color: #fde047; }
+      .season-btn.active {
+        box-shadow: 0 0 0 2px #f59e0b, 0 4px 10px rgba(245, 158, 11, 0.3);
+        transform: translateY(-1px);
+      }
+
+      /* Segmented Tier Tabs */
+      .type-tab {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.25s;
+        background: transparent;
+        color: #64748b;
+        outline: none;
+      }
+      .type-tab span {
+        padding: 1px 7px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        background: rgba(0,0,0,0.06);
+      }
+      .type-tab.active {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: #fff;
+      }
+      .type-tab.active span {
+        background: rgba(255,255,255,0.3);
+        color: #fff;
+      }
+      body.dark-mode .type-tab { color: #94a3b8; }
+      body.dark-mode .type-tab span { background: rgba(255,255,255,0.1); }
+
+      /* ─── FILTER PANEL ─── */
+      .filter-panel {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0,0,0,0.05);
+        backdrop-filter: blur(8px);
+      }
+      .filter-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .filter-hdr h3 {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .preset-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .preset-pill {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      body.dark-mode .preset-pill {
+        background: #1e293b;
+        border-color: #334155;
+        color: #94a3b8;
+      }
+      .preset-pill:hover, .preset-pill.active {
+        background: #f59e0b;
+        border-color: #f59e0b;
+        color: #000;
+        font-weight: 700;
+      }
+
+      /* ─── UNIVERSAL TIME BAR (FIXED/STICKY MASTER BAR) ─── */
+      .universal-time-bar {
+        position: sticky;
+        top: 8px;
+        z-index: 1000;
+        background: var(--card-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 14px;
+        padding: 10px 16px;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 0 14px rgba(245, 158, 11, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        transition: all 0.3s ease;
+      }
+      body.dark-mode .universal-time-bar {
+        background: rgba(15, 23, 42, 0.94);
+        border-color: rgba(245, 158, 11, 0.4);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5), 0 0 16px rgba(245, 158, 11, 0.2);
+      }
+      .utb-hdr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #1e293b;
+        white-space: nowrap;
+      }
+      body.dark-mode .utb-hdr {
+        color: #f1f5f9;
+      }
+      .utb-hdr .utb-badge {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #000;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .utb-pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        flex: 1;
+      }
+      .utb-pills .preset-pill {
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .utb-pills .preset-pill.active {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #000;
+        font-weight: 800;
+        border-color: #f59e0b;
+        box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+      }
+
+      /* ─── Leaflet Heatmap Tooltips & Badges ─── */
+      .leaflet-data-pill {
+        background: rgba(15, 23, 42, 0.88) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.5) !important;
+        border-radius: 12px !important;
+        padding: 1px 6px !important;
+        font-weight: 700 !important;
+        font-size: 11px !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+      }
+      .leaflet-data-pill::before {
+        display: none !important;
+      }
+      .custom-dist-tooltip {
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #0f172a !important;
+        border: 1px solid rgba(0, 0, 0, 0.15) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.18) !important;
+        font-family: 'Inter', sans-serif !important;
+      }
+      body.dark-mode .custom-dist-tooltip {
+        background: rgba(15, 23, 42, 0.95) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      }
+
+      /* ─── Mode Switch Pills (District vs Block) ─── */
+      .mode-toggle-group {
+        display: inline-flex;
+        background: rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        padding: 2px;
+        gap: 2px;
+      }
+      body.dark-mode .mode-toggle-group {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .mode-btn {
+        background: transparent;
+        border: none;
+        padding: 3px 9px;
+        border-radius: 14px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #64748b;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      body.dark-mode .mode-btn {
+        color: #94a3b8;
+      }
+      .mode-btn.active {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #000;
+        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+      }
+      .badge-block {
+        display: inline-block;
+        padding: 2px 8px;
+        background: rgba(14, 165, 233, 0.12);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        color: #0284c7;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      body.dark-mode .badge-block {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.4);
+        color: #38bdf8;
+      }
+
+      .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .fg label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .fg input, .fg select {
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        font-size: 13px;
+        font-family: inherit;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .fg input:focus, .fg select:focus {
+        border-color: #f59e0b;
+      }
+
+      /* District multi-select */
+      .multi-select-wrap { position: relative; }
+      .multi-select-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .multi-select-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0; right: 0;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        z-index: 500;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        max-height: 280px;
+        overflow-y: auto;
+        padding: 8px;
+      }
+      .multi-select-dropdown.open { display: block; }
+      .dist-search-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      .dist-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .dist-row:hover { background: #f8fafc; }
+      body.dark-mode .dist-row:hover { background: #334155; }
+      .dist-row input[type=checkbox] { accent-color: #f59e0b; }
+
+      /* Action Buttons */
+      .filter-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        align-items: center;
+      }
+      .btn-lr {
+        padding: 9px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+      .btn-lr:hover { transform: translateY(-1px); }
+      .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 700; box-shadow: 0 3px 12px rgba(245,158,11,0.3); }
+      .btn-reset   { background: #e2e8f0; color: #475569; }
+      body.dark-mode .btn-reset { background: #334155; color: #cbd5e1; }
+      .btn-export  { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+      .auto-refresh-wrap {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+      }
+
+      /* ─── RESULTS TABLE ─── */
+      .results-section {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0,0,0,0.05);
+        backdrop-filter: blur(8px);
+      }
+      .results-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .results-header h2 {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .results-table-scroll { overflow-x: auto; }
+      .results-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+        font-size: 13px;
+      }
+      .results-table th {
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #e2e8f0;
+        white-space: nowrap;
+        background: #f8fafc;
+      }
+      .results-table td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+      }
+      .results-table tbody tr:hover td {
+        background: rgba(245, 158, 11, 0.04);
+      }
+      .badge-tier {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .badge-tier.red    { background: #fee2e2; color: #dc2626; border: 1px solid #f87171; }
+      .badge-tier.yellow { background: #fef3c7; color: #d97706; border: 1px solid #fbbf24; }
+      .badge-tier.green  { background: #d1fae5; color: #059669; border: 1px solid #34d399; }
+      .badge-tier.archived { background: #e2e8f0; color: #64748b; border: 1px solid #cbd5e1; }
+      
+      .btn-map-preview {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #000;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.2s;
+      }
+      .btn-map-preview:hover { transform: scale(1.04); }
+
+      /* Pagination */
+      .pagination-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+        color: #64748b;
+      }
+      .pagination-btns {
+        display: flex;
+        gap: 4px;
+      }
+      .page-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      body.dark-mode .page-btn { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+      .page-btn.active {
+        background: #f59e0b;
+        color: #000;
+        border-color: #f59e0b;
+        font-weight: 700;
+      }
+
+      /* ─── MODAL ─── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .modal-overlay.open { display: flex; }
+      .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        max-width: 900px;
+        width: 94%;
+        height: 85vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      }
+      .modal-hdr {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: #fff;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #f59e0b;
+      }
+      .modal-hdr h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+      .modal-close {
+        background: rgba(255,255,255,0.1);
+        border: none;
+        color: #fff;
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .modal-body {
+        flex: 1;
+        position: relative;
+      }
+      #miniMap { width: 100%; height: 100%; }
+      .modal-meta {
+        padding: 10px 16px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #475569;
+      }
+      body.dark-mode .modal-meta {
+        background: #0f172a;
+        border-color: #1e293b;
+        color: #94a3b8;
+      }
+
+      /* Animated Ripple Marker in Map */
+      .lightning-pulse-pin {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 2px solid #fff;
+        box-shadow: 0 0 12px #ef4444;
+        animation: pulseMarker 1.2s infinite;
+      }
+      @keyframes pulseMarker {
+        0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+        70% { transform: scale(1.3); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+        100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      }
+
+      /* ══════════════════════════════════════════════════════════════
+         WEATHER X PORTAL HERO & PRODUCT SHOWCASE STYLING
+         ══════════════════════════════════════════════════════════════ */
+      .portal-hero {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.98) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 24px 28px;
+        color: #f8fafc;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+      .portal-hero::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .portal-hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .portal-hero-title h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.3px;
+      }
+      .portal-hero-title p {
+        margin: 6px 0 0;
+        font-size: 13.5px;
+        color: #94a3b8;
+        line-height: 1.5;
+        max-width: 850px;
+      }
+      .portal-hero-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn-portal-launch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      }
+      .btn-portal-bihar {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn-portal-bihar:hover {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #000;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+      }
+      .btn-portal-india {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn-portal-india:hover {
+        background: linear-gradient(135deg, #38bdf8, #0284c7);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+      }
+
+      /* Quick Jump Pill Links inside Hero */
+      .portal-quick-jump {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .quick-jump-pill {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #cbd5e1;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 4px 11px;
+        border-radius: 20px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.2s ease;
+      }
+      .quick-jump-pill:hover {
+        background: rgba(245, 158, 11, 0.2);
+        border-color: #f59e0b;
+        color: #fef08a;
+        transform: translateY(-1px);
+      }
+
+      /* ─── 9 PRODUCT TILES GRID ─── */
+      .products-showcase-section {
+        margin-top: 6px;
+      }
+      .showcase-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .showcase-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      body.dark-mode .showcase-header h3 {
+        color: #f8fafc;
+      }
+      .showcase-sub {
+        font-size: 12.5px;
+        color: #64748b;
+        font-weight: 500;
+      }
+      body.dark-mode .showcase-sub {
+        color: #94a3b8;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+      }
+      .product-tile {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        box-shadow: var(--shadow);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        overflow: hidden;
+      }
+      .product-tile:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+        border-color: rgba(245, 158, 11, 0.45);
+      }
+      .product-tile-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .product-badge-group {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .prod-badge {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .badge-scope-bihar {
+        background: rgba(245, 158, 11, 0.18);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.4);
+      }
+      .badge-scope-india {
+        background: rgba(56, 189, 248, 0.18);
+        color: #38bdf8;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+      .badge-category {
+        background: rgba(168, 85, 247, 0.18);
+        color: #c084fc;
+        border: 1px solid rgba(168, 85, 247, 0.4);
+      }
+      .product-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .product-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0 0 6px;
+        color: #0f172a;
+      }
+      body.dark-mode .product-title {
+        color: #f8fafc;
+      }
+      .product-desc {
+        font-size: 12.5px;
+        color: #64748b;
+        line-height: 1.5;
+        margin: 0 0 14px;
+      }
+      body.dark-mode .product-desc {
+        color: #94a3b8;
+      }
+
+      /* Animated Tile Visual Mockup Previews */
+      .tile-visual-preview {
+        height: 110px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0f172a;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      
+      /* Radar Sweep Animation Preview */
+      .radar-scope-circle {
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        position: relative;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+      }
+      .radar-scope-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px dashed rgba(56, 189, 248, 0.4);
+      }
+      .radar-sweep-beam {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.6) 0deg, transparent 65deg, transparent 360deg);
+        animation: radarBeamRotate 3s linear infinite;
+      }
+      @keyframes radarBeamRotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      /* Satellite Gradient Preview */
+      .sat-thermal-strip {
+        width: 80%;
+        height: 18px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #3b82f6 0%, #10b981 30%, #f59e0b 60%, #ef4444 85%, #ec4899 100%);
+        position: relative;
+        box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+      }
+
+      /* Wind Streamline Preview */
+      .wind-particle-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 80%;
+      }
+      .wind-particle-line {
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, transparent 0%, #38bdf8 50%, transparent 100%);
+        background-size: 200% 100%;
+        animation: windStreamFlow 2s linear infinite;
+      }
+      .wind-particle-line:nth-child(2) { animation-delay: 0.6s; width: 90%; }
+      .wind-particle-line:nth-child(3) { animation-delay: 1.2s; width: 75%; }
+      @keyframes windStreamFlow {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+
+      /* 3D Atmospheric Preview */
+      .cube-3d-wireframe {
+        width: 48px;
+        height: 48px;
+        border: 2px solid #c084fc;
+        transform: rotateX(60deg) rotateZ(45deg);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+        position: relative;
+        animation: floatCube 3s ease-in-out infinite alternate;
+      }
+      @keyframes floatCube {
+        0% { transform: rotateX(60deg) rotateZ(45deg) translateZ(0); }
+        100% { transform: rotateX(60deg) rotateZ(45deg) translateZ(14px); }
+      }
+
+      /* Lightning Shockwave Ripple */
+      .lightning-shockwave {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid #f59e0b;
+        animation: shockwavePulse 1.6s infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fef08a;
+        font-size: 20px;
+      }
+      @keyframes shockwavePulse {
+        0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+        70% { transform: scale(1.15); box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+        100% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      }
+
+      /* Storm Tracking Swath Cone */
+      .storm-vector-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .storm-cell-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 0 12px #ef4444;
+      }
+      .storm-swath-arrow {
+        height: 3px;
+        width: 80px;
+        background: repeating-linear-gradient(90deg, #f59e0b 0, #f59e0b 6px, transparent 6px, transparent 12px);
+        position: relative;
+      }
+      .storm-swath-arrow::after {
+        content: '▶';
+        position: absolute;
+        right: -8px;
+        top: -6px;
+        font-size: 10px;
+        color: #f59e0b;
+      }
+
+      /* Features Bullet List */
+      .tile-features-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .tile-features-list li {
+        font-size: 11.5px;
+        color: #475569;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      body.dark-mode .tile-features-list li {
+        color: #cbd5e1;
+      }
+      .tile-features-list li i {
+        color: #10b981;
+        font-size: 11px;
+      }
+
+      /* Launch Buttons */
+      .btn-tile-action {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+        box-sizing: border-box;
+      }
+      .btn-tile-primary {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #fff;
+      }
+      .btn-tile-primary:hover {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #000;
+        transform: translateY(-2px);
+      }
+      .btn-tile-blue {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #fff;
+      }
+      .btn-tile-blue:hover {
+        background: linear-gradient(135deg, #38bdf8, #0284c7);
+        transform: translateY(-2px);
+      }
+      .btn-tile-purple {
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+        color: #fff;
+      }
+      .btn-tile-purple:hover {
+        background: linear-gradient(135deg, #a855f7, #7c3aed);
+        transform: translateY(-2px);
+      }
+      .btn-tile-dark {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+      .btn-tile-dark:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Universal Sidebar Hamburger Button -->
+    <button class="hamburger-btn" onclick="toggleAppSidebar()" title="Open Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Header (Weather X Master Gateway) -->
+    <div class="header" style="padding: 12px 65px 8px 65px; border-bottom: 2px solid #f59e0b; position: relative;">
+      <div class="header-top" style="margin-bottom: 5px;">
+        <div class="header-left" style="display: flex; align-items: center; gap: 10px;">
+          <a href="https://biharmausam.com/" title="Home Page" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="logo/logo.png" alt="Government Logo" class="govt-logo" onerror="this.src = 'https://via.placeholder.com/80?text=GOI'" />
+          </a>
+        </div>
+
+        <div class="header-center">
+          <h1 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <i class="fas fa-satellite-dish" style="color: #38bdf8;"></i> Weather X Master Portal
+          </h1>
+          <h2>ऑल-इंडिया व बिहार मौसम — व्यापक मौसम विज्ञान व डॉप्लर रडार हब</h2>
+
+          <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 8px;">
+            <div class="badge-live-pulse">
+              <span class="dot-pulse"></span> LIVE SENSORS ONLINE
+            </div>
+            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; background: rgba(0,0,0,0.06); padding: 3px 10px; border-radius: 12px;">
+              <i class="fas fa-clock" style="color:#f59e0b;"></i> <span id="portalClockIST">IST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right" style="display: flex; align-items: center; gap: 10px;">
+          <a href="Bihar.html" class="btn-lr btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 7px 14px; font-size: 13px; border-radius: 8px; box-shadow: 0 4px 12px rgba(245,158,11,0.25);" title="Open Bihar Weather & Radar Map">
+            <i class="fas fa-bolt" style="color:#fef08a;"></i> <span>🌾 Bihar Weather Hub</span>
+          </a>
+          <a href="India.html" class="btn-lr btn-reset" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 7px 14px; font-size: 13px; border-radius: 8px; background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.4); color: #38bdf8;" title="Open India Weather & Radar Map">
+            <i class="fas fa-globe-asia" style="color:#38bdf8;"></i> <span>🇮🇳 India Weather Hub</span>
+          </a>
+          <button type="button" onclick="toggleDarkMode()" title="Toggle Dark Theme" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: 0.2s;">
+            <i class="fas fa-moon" id="themeIcon"></i>
+          </button>
+          <img src="logo/IMD_150_Year_Logo.png" alt="IMD 150 Years" class="imd-logo" onerror="this.style.display = 'none'" style="margin-left: 10px;" />
+        </div>
+      </div>
+    </div>
+
+    <main class="lr-main wide-layout" id="mainContainer">
+
+      <!-- ══════════════════════════════════════════════════════════
+           1. WEATHER X HERO & REGIONAL CAPABILITY OVERVIEW
+           ══════════════════════════════════════════════════════════ -->
+      <section class="portal-hero">
+        <div class="portal-hero-top">
+          <div class="portal-hero-title">
+            <h2><i class="fas fa-cloud-bolt" style="color:#f59e0b;"></i> Welcome to Weather X Meteorological Hub</h2>
+            <p>
+              Weather X भारत और बिहार का अत्याधुनिक रियल-टाइम मौसम विज्ञान प्लेटफ़ॉर्म है। यहाँ आप <b>Doppler Weather Radar (Patna DWR &amp; All-India Radar)</b>, <b>INSAT-3D/3DR Satellite CTT</b>, <b>NWP Numerical Weather Models (GFS / ECMWF)</b>, <b>3D Atmospheric Volumetric Scanner</b>, और <b>Real-time Lightning Intelligence</b> को बिहार और ऑल-इंडिया दोनों स्तरों पर एक्सप्लोर कर सकते हैं।
+            </p>
+          </div>
+          <div class="portal-hero-actions">
+            <a href="Bihar.html" class="btn-portal-launch btn-portal-bihar">
+              <i class="fas fa-map-location-dot"></i> Launch Bihar Weather Hub 🌾
+            </a>
+            <a href="India.html" class="btn-portal-launch btn-portal-india">
+              <i class="fas fa-earth-asia"></i> Launch All-India Hub 🇮🇳
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Jump Filter Pills -->
+        <div class="portal-quick-jump">
+          <span style="font-size:11px; font-weight:800; color:#f59e0b; align-self:center;">QUICK JUMP:</span>
+          <a href="Bihar.html" class="quick-jump-pill"><i class="fas fa-map"></i> 🌾 Bihar Map</a>
+          <a href="India.html" class="quick-jump-pill"><i class="fas fa-globe"></i> 🇮🇳 India Map</a>
+          <a href="Bihar.html?radar=1" class="quick-jump-pill"><i class="fas fa-satellite-dish"></i> 📡 Doppler Radar</a>
+          <a href="India.html?sat=1" class="quick-jump-pill"><i class="fas fa-satellite"></i> 🛰️ Satellite CTT</a>
+          <a href="India.html?model=1" class="quick-jump-pill"><i class="fas fa-wind"></i> 🌀 NWP Models (GFS)</a>
+          <a href="Bihar.html?viewer3d=1" class="quick-jump-pill"><i class="fas fa-cube"></i> 🧊 3D Radar Visualizer</a>
+          <a href="Bihar.html?storm=1" class="quick-jump-pill"><i class="fas fa-cloud-bolt"></i> 🌩️ TITAN Storm Tracker</a>
+          <a href="Bihar.html?analysis=1" class="quick-jump-pill"><i class="fas fa-chart-pie"></i> 📊 District Risk Matrix</a>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════
+           2. INTERACTIVE 9 VISUAL PRODUCT SHOWCASE TILES GRID
+           ══════════════════════════════════════════════════════════ -->
+      <section class="products-showcase-section">
+        <div class="showcase-header">
+          <div>
+            <h3><i class="fas fa-th-large" style="color:#38bdf8;"></i> Weather X Meteorological Products &amp; Tools</h3>
+            <span class="showcase-sub">नीचे दिए गए किसी भी प्रोडक्ट टाइल पर क्लिक करके सीधे बिहार या इंडिया स्तर के लाइव इंटरएक्टिव मैप पर जाएँ:</span>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:#10b981; display:flex; align-items:center; gap:6px;">
+            <i class="fas fa-circle-check"></i> 9 Interactive Tools Active
+          </div>
+        </div>
+
+        <div class="products-grid">
+          
+          <!-- TILE 1: Bihar Live Weather & Radar Hub -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">🌾 बिहार लेवल</span>
+                  <span class="prod-badge badge-category">हाई-रेजोल्यूशन</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#f59e0b;"><i class="fas fa-map-location-dot"></i></div>
+              </div>
+              <h4 class="product-title">1. Bihar Live Weather &amp; Radar Hub</h4>
+              <p class="product-desc">बिहार के सभी 38 जिलों व 534 प्रखंडों की सीमाओं के साथ उच्च-सटीक वेदर मॉनिटरिंग, पटना रडार कवरेज और ब्लॉक अलर्ट्स।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview" style="background: radial-gradient(circle at center, rgba(245,158,11,0.15) 0%, #0f172a 75%);">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                  <span style="font-size:26px;">🌾</span>
+                  <span style="font-size:11px; font-weight:800; color:#fef08a; letter-spacing:1px;">BIHAR 38 DISTRICTS &amp; 534 BLOCKS</span>
+                  <span style="font-size:9.5px; color:#38bdf8;"><span class="dot-pulse" style="display:inline-block; margin-right:4px;"></span>Patna DWR 250km Active</span>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> 38 District &amp; 534 Sub-district (Block) WGS84 GeoJSON</li>
+                <li><i class="fas fa-check-circle"></i> Patna Doppler Weather Radar (100km &amp; 250km Rings)</li>
+                <li><i class="fas fa-check-circle"></i> Real-time Convective Lightning &amp; Storm Tracking</li>
+              </ul>
+            </div>
+            <a href="Bihar.html" class="btn-tile-action btn-tile-primary">
+              <i class="fas fa-arrow-up-right-from-square"></i> Launch Bihar Weather Hub
+            </a>
+          </div>
+
+          <!-- TILE 2: All-India Meteorological Hub -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-india">🇮🇳 ऑल-इंडिया</span>
+                  <span class="prod-badge badge-category">पैन-इंडिया</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#38bdf8;"><i class="fas fa-earth-asia"></i></div>
+              </div>
+              <h4 class="product-title">2. All-India Meteorological Hub</h4>
+              <p class="product-desc">संपूर्ण भारत (28 राज्य व 8 UT) का एकीकृत राष्ट्रीय मौसम पोर्टल। देशव्यापी कम्पोज़िट रडार, मॉडल फोरकास्ट व थंडरस्टॉर्म ट्रैकिंग।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview" style="background: radial-gradient(circle at center, rgba(56,189,248,0.15) 0%, #0f172a 75%);">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+                  <span style="font-size:26px;">🇮🇳</span>
+                  <span style="font-size:11px; font-weight:800; color:#38bdf8; letter-spacing:1px;">ALL-INDIA 28 STATES &amp; 8 UTs</span>
+                  <span style="font-size:9.5px; color:#10b981;">Nationwide Meteorological Radar Composite</span>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Country-wide Composite Doppler Network (38 DWR Stations)</li>
+                <li><i class="fas fa-check-circle"></i> National Weather Prediction &amp; Streamline Visualizer</li>
+                <li><i class="fas fa-check-circle"></i> State-by-State Storm Motion &amp; Lightning Alerts</li>
+              </ul>
+            </div>
+            <a href="India.html" class="btn-tile-action btn-tile-blue">
+              <i class="fas fa-arrow-up-right-from-square"></i> Launch All-India Hub
+            </a>
+          </div>
+
+          <!-- TILE 3: IMD Doppler Weather Radar Studio -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">📡 डॉप्लर रडार</span>
+                  <span class="prod-badge badge-category">DWR STUDIO</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#38bdf8;"><i class="fas fa-satellite-dish"></i></div>
+              </div>
+              <h4 class="product-title">3. IMD Doppler Weather Radar Studio</h4>
+              <p class="product-desc">मौसम केंद्र पटना DWR और राष्ट्रीय रडार नेटवर्क। रिफ्लेक्टिविटी (Z), वर्षा दर (mm/h), और pySTEPS 60-मिनट नाऊकास्ट एनीमेशन।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div class="radar-scope-circle">
+                  <div class="radar-scope-inner"></div>
+                  <div class="radar-sweep-beam"></div>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> MAX-Z Reflectivity (0 to 65 dBZ) &amp; Rain Rate</li>
+                <li><i class="fas fa-check-circle"></i> 50km, 100km, 150km, 200km, 250km Radial Rings</li>
+                <li><i class="fas fa-check-circle"></i> 10-Frame Chronological Radar Playback Loop</li>
+              </ul>
+            </div>
+            <a href="Bihar.html?radar=1" class="btn-tile-action btn-tile-blue">
+              <i class="fas fa-satellite-dish"></i> Launch Doppler Radar Studio
+            </a>
+          </div>
+
+          <!-- TILE 4: INSAT-3D / 3DR Satellite & Cloud Top Temp (CTT) -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-india">🛰️ सैटेलाइट</span>
+                  <span class="prod-badge badge-category">INSAT-3DR</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#ec4899;"><i class="fas fa-satellite"></i></div>
+              </div>
+              <h4 class="product-title">4. INSAT-3D/3DR Satellite &amp; CTT</h4>
+              <p class="product-desc">भू-स्थैतिक उपग्रह से इन्फ्रारेड (TIR1), जलवाष्प (WV) और बादलों के शीर्ष का तापमान (Cloud Top Temp down to -80°C) की गहन जांच।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:90%;">
+                  <div class="sat-thermal-strip"></div>
+                  <div style="display:flex; justify-content:space-between; width:80%; font-size:9.5px; color:#94a3b8; font-weight:700;">
+                    <span>-80°C (Deep Convective)</span>
+                    <span>+20°C (Clear Sky)</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Thermal Infrared Half-Hourly Radiometer Feed</li>
+                <li><i class="fas fa-check-circle"></i> Deep Convective Cloud Top Cold-Shield Recognition</li>
+                <li><i class="fas fa-check-circle"></i> Seamless Map Overlay on India &amp; Bihar Lat/Long</li>
+              </ul>
+            </div>
+            <a href="India.html?sat=1" class="btn-tile-action btn-tile-purple">
+              <i class="fas fa-satellite"></i> Open Satellite Studio
+            </a>
+          </div>
+
+          <!-- TILE 5: NWP Numerical Weather Models (GFS / ECMWF) -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-india">🌀 मॉडल फोरकास्ट</span>
+                  <span class="prod-badge badge-category">GFS 0.25°</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#38bdf8;"><i class="fas fa-wind"></i></div>
+              </div>
+              <h4 class="product-title">5. NWP Numerical Model Forecasts</h4>
+              <p class="product-desc">ग्लोबल न्यूमेरिकल वेदर प्रेडिक्शन (GFS व ECMWF)। एनिमेटेड विंड पार्टिकल स्ट्रीमलाइन्स, 10-दिवसीय वर्षा पूर्वानुमान, और प्रेशर आइसोबार्स।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div class="wind-particle-box">
+                  <div class="wind-particle-line"></div>
+                  <div class="wind-particle-line"></div>
+                  <div class="wind-particle-line"></div>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Animated High-Speed Wind Particle Streamlines</li>
+                <li><i class="fas fa-check-circle"></i> Total Precipitation &amp; Convective Rain Accumulation</li>
+                <li><i class="fas fa-check-circle"></i> MSLP Isobars, Temperature 2m, &amp; CAPE Convective Index</li>
+              </ul>
+            </div>
+            <a href="India.html?model=1" class="btn-tile-action btn-tile-blue">
+              <i class="fas fa-wind"></i> Explore NWP Model Forecasts
+            </a>
+          </div>
+
+          <!-- TILE 6: 3D Atmospheric Radar Visualizer -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">🧊 3D एटमॉस्फियर</span>
+                  <span class="prod-badge badge-category">THREE.JS WEBGL</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#c084fc;"><i class="fas fa-cube"></i></div>
+              </div>
+              <h4 class="product-title">6. 3D Atmospheric Radar Visualizer</h4>
+              <p class="product-desc">Three.js WebGL द्वारा संचालित त्रि-आयामी (3D) बादलों व रडार रिफ्लेक्टिविटी का वॉल्यूमेट्रिक स्कैनर। 0 से 18 किमी की ऊंचाई पैमाना।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div class="cube-3d-wireframe"></div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Volumetric 30, 40, 50 dBZ Cloud Isosurface Meshes</li>
+                <li><i class="fas fa-check-circle"></i> Dual Vertical Altitude Scale (0 to 18 km Height Cage)</li>
+                <li><i class="fas fa-check-circle"></i> 360° Free Orbit Controls, Pitch, Yaw &amp; Top-Down View</li>
+              </ul>
+            </div>
+            <a href="Bihar.html?viewer3d=1" class="btn-tile-action btn-tile-purple">
+              <i class="fas fa-cube"></i> Launch 3D Radar Visualizer
+            </a>
+          </div>
+
+          <!-- TILE 7: Real-Time Lightning Intelligence -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">⚡ वज्रपात नेटवर्क</span>
+                  <span class="prod-badge badge-category">IITM / ILDN</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#f59e0b;"><i class="fas fa-bolt"></i></div>
+              </div>
+              <h4 class="product-title">7. Real-Time Lightning Intelligence</h4>
+              <p class="product-desc">IITM पुणे व ILDN सेंसर्स द्वारा दर्ज रियल-टाइम वज्रपात स्ट्राइक्स। स्ट्रोक पोलैरिटी (+/-), इंटेंसिटी (kA), और CG बनाम IC स्ट्राइक वर्गीकरण।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div class="lightning-shockwave">
+                  <i class="fas fa-bolt"></i>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Red (&lt;30m), Yellow (30-60m), Green (60-90m) Age Decay</li>
+                <li><i class="fas fa-check-circle"></i> Peak Current Intensity (kA) &amp; Polarity Measurement</li>
+                <li><i class="fas fa-check-circle"></i> Chronological Playback Loop &amp; Speed Sliders</li>
+              </ul>
+            </div>
+            <a href="Bihar.html?lightning=1" class="btn-tile-action btn-tile-primary">
+              <i class="fas fa-bolt"></i> Track Live Lightning Map
+            </a>
+          </div>
+
+          <!-- TILE 8: TITAN/SCIT Storm Cell Tracking & Hail Warnings -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">🌩️ स्टॉर्म ट्रैकर</span>
+                  <span class="prod-badge badge-category">TITAN / SCIT</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#ef4444;"><i class="fas fa-tornado"></i></div>
+              </div>
+              <h4 class="product-title">8. TITAN / SCIT Storm Tracking</h4>
+              <p class="product-desc">स्टॉर्म सेल का ऑटोमैटिक आइडेंटिफिकेशन व ट्रैकिंग (TITAN मॉडल)। तूफान की गति, आगे बढ़ने की दिशा, और 60-मिनट का अग्रिम पाथ फोरकास्ट।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div class="storm-vector-preview">
+                  <div class="storm-cell-circle"></div>
+                  <div class="storm-swath-arrow"></div>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Centroid Motion Speed (km/h) &amp; Direction Vector</li>
+                <li><i class="fas fa-check-circle"></i> 60-Minute Forward Extrapolated Swath Cone</li>
+                <li><i class="fas fa-check-circle"></i> Hail Probability Index &amp; Severe Weather Alarm</li>
+              </ul>
+            </div>
+            <a href="Bihar.html?storm=1" class="btn-tile-action btn-tile-primary">
+              <i class="fas fa-tornado"></i> Open Storm Cell Tracker
+            </a>
+          </div>
+
+          <!-- TILE 9: District & Block Risk Matrix Reports -->
+          <div class="product-tile">
+            <div>
+              <div class="product-tile-top">
+                <div class="product-badge-group">
+                  <span class="prod-badge badge-scope-bihar">📊 एनालिटिक्स</span>
+                  <span class="prod-badge badge-category">RISK MATRIX</span>
+                </div>
+                <div class="product-icon-wrap" style="color:#10b981;"><i class="fas fa-chart-pie"></i></div>
+              </div>
+              <h4 class="product-title">9. District &amp; Block Risk Matrix</h4>
+              <p class="product-desc">जिलों व प्रखंडों का रीयल-टाइम रिस्क मैट्रिक्स। वज्रपात तीव्रता के आधार पर रैंकिंग, प्रभावित ब्लॉक्स का विवरण, और CSV व PDF रिपोर्ट एक्सपोर्ट।</p>
+              
+              <!-- Visual Mockup -->
+              <div class="tile-visual-preview">
+                <div style="display:flex; flex-direction:column; gap:6px; width:80%;">
+                  <div style="display:flex; justify-content:space-between; font-size:10px; color:#ef4444; font-weight:800;">
+                    <span>PATNA</span><span>HIGH RISK 🔴</span>
+                  </div>
+                  <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                    <div style="width:85%; height:100%; background:#ef4444; border-radius:3px;"></div>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:10px; color:#f59e0b; font-weight:800; margin-top:2px;">
+                    <span>GAYA</span><span>MODERATE 🟡</span>
+                  </div>
+                  <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:3px; overflow:hidden;">
+                    <div style="width:50%; height:100%; background:#f59e0b; border-radius:3px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="tile-features-list">
+                <li><i class="fas fa-check-circle"></i> Tier-based Threat Classification (Red / Orange / Yellow)</li>
+                <li><i class="fas fa-check-circle"></i> Block-level Incident Rollup &amp; Primary Impact Area</li>
+                <li><i class="fas fa-check-circle"></i> 1-Click CSV Spreadsheet &amp; Printable Summary</li>
+              </ul>
+            </div>
+            <a href="Bihar.html?analysis=1" class="btn-tile-action btn-tile-primary">
+              <i class="fas fa-chart-pie"></i> View District Analysis
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════
+           3. LIVE TELEMETRY & STRIKE INTELLIGENCE OVERVIEW
+           ══════════════════════════════════════════════════════════ -->
+      <div style="margin-top:20px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0; font-size:18px; font-weight:800; color:#1e293b; display:flex; align-items:center; gap:8px;">
+          <i class="fas fa-bolt" style="color:#f59e0b;"></i> Real-Time Convective Lightning Telemetry (Zero-Database Live Cache)
+        </h3>
+        <span style="font-size:12px; font-weight:600; color:#10b981;">
+          <i class="fas fa-signal"></i> Streamed directly from IMD / IITM Live Sensors (&lt;115 KB Cache)
+        </span>
+      </div>
+
+      <!-- ─── STAT CARDS ─── -->
+      <section class="stat-cards">
+        <div class="stat-card">
+          <span class="stat-label">Total Lightning Strikes</span>
+          <span class="stat-num" id="statTotal">—</span>
+          <i class="fas fa-bolt stat-icon" style="color:#f59e0b;"></i>
+        </div>
+        <div class="stat-card red">
+          <span class="stat-label">High Alert (&lt;30m)</span>
+          <span class="stat-num" id="statRed">—</span>
+          <i class="fas fa-fire-alt stat-icon" style="color:#ef4444;"></i>
+        </div>
+        <div class="stat-card yellow">
+          <span class="stat-label">Moderate (30–60m)</span>
+          <span class="stat-num" id="statYellow">—</span>
+          <i class="fas fa-cloud-bolt stat-icon" style="color:#f59e0b;"></i>
+        </div>
+        <div class="stat-card green">
+          <span class="stat-label">Clearing (60–90m)</span>
+          <span class="stat-num" id="statGreen">—</span>
+          <i class="fas fa-cloud-sun stat-icon" style="color:#10b981;"></i>
+        </div>
+        <div class="stat-card blue">
+          <span class="stat-label">Most Impacted District</span>
+          <span class="stat-num" id="statTopDist" style="font-size:1.4rem; padding-top:4px;">—</span>
+          <span style="font-size:11px; color:#64748b;" id="statTopDistCount">0 strikes</span>
+          <i class="fas fa-map-pin stat-icon" style="color:#3b82f6;"></i>
+        </div>
+      </section>
+
+      <!-- ─── UNIVERSAL TIME BAR (FIXED/STICKY MASTER BAR) ─── -->
+      <section class="universal-time-bar" id="universalTimeBar">
+        <div class="utb-hdr">
+          <i class="fas fa-clock" style="color:#f59e0b; font-size:15px;"></i>
+          <span>Time Period:</span>
+          <span class="utb-badge">Master Filter</span>
+        </div>
+        <div class="preset-pills utb-pills" id="universalPresetPills">
+          <span class="preset-pill" data-preset="today" onclick="applyTimePreset('today', this)">Today</span>
+          <span class="preset-pill" data-preset="1h" onclick="applyTimePreset('1h', this)">Last 1 Hour</span>
+          <span class="preset-pill" data-preset="6h" onclick="applyTimePreset('6h', this)">Last 6 Hours</span>
+          <span class="preset-pill" data-preset="yesterday" onclick="applyTimePreset('yesterday', this)">Yesterday</span>
+          <span class="preset-pill" data-preset="7d" onclick="applyTimePreset('7d', this)">Last 7 Days</span>
+          <span class="preset-pill" data-preset="month" onclick="applyTimePreset('month', this)">This Month</span>
+          <span class="preset-pill" data-preset="year" onclick="applyTimePreset('year', this)">This Year</span>
+          <span class="preset-pill" data-preset="winter" onclick="applyTimePreset('winter', this)"><i class="fas fa-snowflake"></i> Winter (Jan-Feb)</span>
+          <span class="preset-pill" data-preset="pre-monsoon" onclick="applyTimePreset('pre-monsoon', this)"><i class="fas fa-thermometer-half"></i> Pre-Monsoon (Mar-May)</span>
+          <span class="preset-pill" data-preset="monsoon" onclick="applyTimePreset('monsoon', this)"><i class="fas fa-cloud-showers-heavy"></i> Monsoon (Jun-Sep)</span>
+          <span class="preset-pill" data-preset="post-monsoon" onclick="applyTimePreset('post-monsoon', this)"><i class="fas fa-leaf"></i> Post-Monsoon (Oct-Dec)</span>
+          <span class="preset-pill active" data-preset="all" onclick="applyTimePreset('all', this)">All Records</span>
+          <span class="preset-pill pill-custom-range" data-preset="custom" id="topPillCustomRange" onclick="applyTimePreset('custom', this)" style="border:1px dashed #f59e0b; color:#d97706; font-weight:700;"><i class="fas fa-calendar-alt"></i> Custom Range 📅</span>
+        </div>
+      </section>
+
+      <!-- ─── CALENDAR HEATMAP ─── -->
+      <section class="chart-card" style="margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+          <h3 style="margin:0;"><i class="fas fa-calendar-alt"></i> Lightning Strike Calendar Heatmap</h3>
+          <div style="display:flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn-wr" id="btnCalRangeToggle" onclick="toggleCalendarRangeMode()" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+              <i class="fas fa-arrows-alt-h"></i> Range Mode: <span id="calRangeModeText" style="font-weight:800;">OFF</span>
+            </button>
+            <button type="button" class="btn-wr" onclick="changeHeatmapOffset(1)" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; cursor:pointer;"><i class="fas fa-chevron-left"></i> Prev 6 Months</button>
+            <button type="button" class="btn-wr" onclick="changeHeatmapOffset(-1)" id="nextHeatmapBtn" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; cursor:pointer;" disabled>Next 6 Months <i class="fas fa-chevron-right"></i></button>
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer; background:rgba(0,0,0,0.05); padding:6px 12px; border-radius:12px;">
+              <input type="checkbox" id="toggleHeatmapDates" onchange="toggleHeatmapDateDisplay()" style="cursor:pointer;" checked />
+              Show Dates
+            </label>
+            <label style="display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; background:rgba(0,0,0,0.05); padding:6px 12px; border-radius:12px;">
+              <i class="fas fa-search-plus"></i> Size: 
+              <input type="range" id="heatmapSizeSlider" min="20" max="60" value="36" oninput="toggleHeatmapDateDisplay()" style="width: 80px; cursor:pointer;" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Range Selection Feedback Banner -->
+        <div id="calRangeBanner" style="display:none; align-items:center; justify-content:space-between; background:rgba(245, 158, 11, 0.12); border:1px solid rgba(245, 158, 11, 0.4); padding:8px 14px; border-radius:8px; margin-bottom:12px; font-size:13px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-calendar-check" style="color:#f59e0b;"></i>
+            <span id="calRangeBannerText" style="font-weight:700; color:#d97706;">Selected Range: ...</span>
+          </div>
+          <button type="button" onclick="clearCalendarRange()" style="background:#ef4444; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:11px; font-weight:700; cursor:pointer;">Clear Range ✕</button>
+        </div>
+
+        <div class="cal-heatmap-wrap">
+          <div id="calHeatmapGrid" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:15px;margin-top:15px;font-size:12px;color:#64748b;font-weight:600;flex-wrap:wrap;justify-content:center;">
+          <div style="display:flex;align-items:center;gap:5px;" title="0 Districts Impacted"><span style="width:14px;height:14px;background:#eef0f4;border-radius:3px;display:inline-block;"></span> 0 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="1 to 2 Districts Impacted"><span style="width:14px;height:14px;background:#c6e48b;border-radius:3px;display:inline-block;"></span> 1-2 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="3 to 5 Districts Impacted"><span style="width:14px;height:14px;background:#7bc96f;border-radius:3px;display:inline-block;"></span> 3-5 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="6 to 10 Districts Impacted"><span style="width:14px;height:14px;background:#239a3b;border-radius:3px;display:inline-block;"></span> 6-10 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="11 to 15 Districts Impacted"><span style="width:14px;height:14px;background:#f39c12;border-radius:3px;display:inline-block;"></span> 11-15 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="16 to 20 Districts Impacted"><span style="width:14px;height:14px;background:#d35400;border-radius:3px;display:inline-block;"></span> 16-20 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="21 to 30 Districts Impacted"><span style="width:14px;height:14px;background:#e74c3c;border-radius:3px;display:inline-block;"></span> 21-30 Dist</div>
+          <div style="display:flex;align-items:center;gap:5px;" title="30+ Districts Impacted"><span style="width:14px;height:14px;background:#8e44ad;border-radius:3px;display:inline-block;"></span> 30+ Dist</div>
+        </div>
+      </section>
+
+      <!-- ─── CHARTS ROW ─── -->
+      <section class="charts-row">
+        <!-- 1. District / Block Heatmap (Leaflet + Esri Tiles) -->
+        <div class="chart-card" style="position:relative;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px; padding-right:26px;">
+            <h3 style="margin:0;"><i class="fas fa-map-marked-alt"></i> <span id="miniHeatmapTitle">District Heatmap</span></h3>
+            <div class="mode-toggle-group">
+              <button type="button" class="mode-btn active" id="btnMiniModeDist" onclick="switchHeatmapMode('district')" title="District-wise view">District</button>
+              <button type="button" class="mode-btn" id="btnMiniModeBlock" onclick="switchHeatmapMode('block')" title="Block / Subdistrict-wise view">Block</button>
+            </div>
+          </div>
+          <button type="button" class="btn-action btn-zoom" onclick="toggleHeatmapView()" title="Zoom & Analyze Map" style="position:absolute; top:12px; right:12px;"><i class="fas fa-search-plus" style="font-size:13px;"></i></button>
+          <div id="miniDistHeatmap" style="width:100%; height:230px; border-radius:8px; margin-top:8px; background:#fafafa; z-index:1;"></div>
+          <div id="miniDistHeatmapLegend" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:10px; color:#64748b; font-weight:600; justify-content:center;"></div>
+        </div>
+
+        <!-- 2. Top Districts / Top Blocks by Warnings / Strikes -->
+        <div class="chart-card" style="position:relative;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px; padding-right:26px;">
+            <h3 style="margin:0;"><i class="fas fa-chart-bar"></i> <span id="topAreaChartTitle">Top Districts</span></h3>
+            <div class="mode-toggle-group">
+              <button type="button" class="mode-btn active" id="btnChartModeDist" onclick="switchChartMode('district')">Districts</button>
+              <button type="button" class="mode-btn" id="btnChartModeBlock" onclick="switchChartMode('block')">Blocks</button>
+            </div>
+          </div>
+          <button type="button" class="btn-action btn-zoom" onclick="openChartZoom('districtChart', 'Top Areas by Strikes')" title="Zoom & Analyze" style="position:absolute; top:12px; right:12px;"><i class="fas fa-search-plus" style="font-size:13px;"></i></button>
+          <div style="padding-top: 15px; width: 100%; height: 230px;"><canvas id="districtChart"></canvas></div>
+        </div>
+
+        <!-- 3. Warning Level Distribution -->
+        <div class="chart-card" style="position:relative;">
+          <h3><i class="fas fa-chart-pie"></i> Warning Level Distribution</h3>
+          <button type="button" class="btn-action btn-zoom" onclick="openChartZoom('levelChart', 'Warning Level & Alert Tier Distribution')" title="Zoom & Analyze"><i class="fas fa-search-plus" style="font-size:13px;"></i></button>
+          <div style="padding-top: 15px; width: 100%; height: 230px;"><canvas id="levelChart"></canvas></div>
+        </div>
+
+        <!-- 4. Last 30 Days Trend -->
+        <div class="chart-card" style="position:relative;">
+          <h3><i class="fas fa-chart-line"></i> Last 30 Days Trend</h3>
+          <button type="button" class="btn-action btn-zoom" onclick="openChartZoom('trendChart', 'Last 30 Days Strike Trend')" title="Zoom & Analyze"><i class="fas fa-search-plus" style="font-size:13px;"></i></button>
+          <div style="padding-top: 15px; width: 100%; height: 230px;"><canvas id="trendChart"></canvas></div>
+        </div>
+
+        <!-- 5. Top Phenomena -->
+        <div class="chart-card" style="position:relative;">
+          <h3><i class="fas fa-cloud-showers-heavy"></i> Top Phenomena</h3>
+          <button type="button" class="btn-action btn-zoom" onclick="openChartZoom('phenChart', 'Top Meteorological Phenomena & Strike Classes')" title="Zoom & Analyze"><i class="fas fa-search-plus" style="font-size:13px;"></i></button>
+          <div style="padding-top: 15px; width: 100%; height: 230px;"><canvas id="phenChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ─── FULL DISTRICT / BLOCK HEATMAP EXPANDED CARD ─── -->
+      <div class="chart-card" id="districtHeatmapCard" style="display: none; margin-top: 15px; position:relative;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <h3 style="margin:0;"><i class="fas fa-map-marked-alt"></i> <span id="fullHeatmapTitle">District Lightning Heatmap (Bihar)</span></h3>
+            <div class="mode-toggle-group">
+              <button type="button" class="mode-btn active" id="btnFullModeDist" onclick="switchHeatmapMode('district')"><i class="fas fa-building"></i> District Mode</button>
+              <button type="button" class="mode-btn" id="btnFullModeBlock" onclick="switchHeatmapMode('block')"><i class="fas fa-th-large"></i> Block Mode</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn-wr" id="btnPlayTimeLapse" onclick="playMapTimeLapse()" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; border:none; padding:6px 14px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer;"><i class="fas fa-play-circle"></i> Play Time-Lapse</button>
+            <button type="button" class="btn-wr" onclick="exportMapToImage()" style="background:linear-gradient(135deg, #34495e, #2c3e50); color:#fff; border:none; padding:6px 14px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer;"><i class="fas fa-camera"></i> Export Map</button>
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer; background:rgba(0,0,0,0.05); padding:6px 12px; border-radius:12px;">
+              <input type="checkbox" id="toggleMapDataLabels" onchange="toggleMapDataLabelsDisplay()" style="cursor:pointer;" checked />
+              Show Data
+            </label>
+            <button type="button" class="btn-wr" onclick="closeHeatmapView()" style="background:rgba(0,0,0,0.1); color:inherit; border:none; padding:6px 14px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer;"><i class="fas fa-times"></i> Close Map</button>
+          </div>
+        </div>
+        <div id="distHeatmapMap" style="width:100%; height: 500px; border-radius:10px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); z-index:1;"></div>
+        <div id="distHeatmapLegend" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11px;"></div>
+      </div>
+
+      <!-- ─── CHART ZOOM CONTAINER (INLINE) ─── -->
+      <div class="chart-card" id="chartZoomInlineContainer" style="display: none; margin-top: 15px; position:relative;">
+        <span onclick="closeChartZoom()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; color: #888;">&times;</span>
+        <h3 id="chartZoomInlineTitle" style="margin-top:0; font-size:18px; margin-bottom:15px;"><i class="fas fa-chart-line"></i> Chart View</h3>
+        <div style="width:100%; height:55vh; position:relative;">
+          <canvas id="zoomedChartCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- ─── FILTER PANEL ─── -->
+      <section class="filter-panel">
+        <div class="filter-hdr">
+          <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+            <h3 style="margin:0;"><i class="fas fa-sliders-h"></i> Advanced Filters &amp; Search</h3>
+            
+            <!-- IMD Standard Toggle -->
+            <div style="display:flex; align-items:center; gap: 6px; background: rgba(0,0,0,0.05); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.1);">
+              <span style="font-size: 11px; font-weight: 600;">Normal</span>
+              <label class="mode-switch">
+                <input type="checkbox" id="wrIMDToggle" onchange="window.wrToggleIMD(this.checked)">
+                <span class="mode-slider"></span>
+              </label>
+              <span style="font-size: 11px; font-weight: 600;" title="08:30 IST to 08:30 IST">IMD Std</span>
+            </div>
+            
+            <!-- GMT / IST Toggle -->
+            <div style="display:flex; align-items:center; gap: 6px; background: rgba(0,0,0,0.05); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.1);">
+              <span style="font-size: 11px; font-weight: 600;">IST</span>
+              <label class="mode-switch">
+                <input type="checkbox" id="wrGMTToggle" onchange="window.wrToggleGMT(this.checked)">
+                <span class="mode-slider"></span>
+              </label>
+              <span style="font-size: 11px; font-weight: 600;">GMT</span>
+            </div>
+          </div>
+
+          <div class="preset-pills" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="preset-pill" data-preset="today" onclick="applyTimePreset('today', this)">Today</span>
+            <span class="preset-pill" data-preset="1h" onclick="applyTimePreset('1h', this)">Last 1 Hour</span>
+            <span class="preset-pill" data-preset="6h" onclick="applyTimePreset('6h', this)">Last 6 Hours</span>
+            <span class="preset-pill" data-preset="yesterday" onclick="applyTimePreset('yesterday', this)">Yesterday</span>
+            <span class="preset-pill" data-preset="7d" onclick="applyTimePreset('7d', this)">Last 7 Days</span>
+            <span class="preset-pill" data-preset="month" onclick="applyTimePreset('month', this)">This Month</span>
+            <span class="preset-pill" data-preset="year" onclick="applyTimePreset('year', this)">This Year</span>
+            <span class="preset-pill" data-preset="winter" onclick="applyTimePreset('winter', this)"><i class="fas fa-snowflake"></i> Winter (Jan-Feb)</span>
+            <span class="preset-pill" data-preset="pre-monsoon" onclick="applyTimePreset('pre-monsoon', this)"><i class="fas fa-thermometer-half"></i> Pre-Monsoon (Mar-May)</span>
+            <span class="preset-pill" data-preset="monsoon" onclick="applyTimePreset('monsoon', this)"><i class="fas fa-cloud-showers-heavy"></i> Monsoon (Jun-Sep)</span>
+            <span class="preset-pill" data-preset="post-monsoon" onclick="applyTimePreset('post-monsoon', this)"><i class="fas fa-leaf"></i> Post-Monsoon (Oct-Dec)</span>
+            <span class="preset-pill active" data-preset="all" onclick="applyTimePreset('all', this)">All Records</span>
+            <span class="preset-pill pill-custom-range" data-preset="custom" id="pillCustomRange" onclick="applyTimePreset('custom', this)" style="border:1px dashed #f59e0b; color:#d97706; font-weight:700;"><i class="fas fa-calendar-alt"></i> Custom Range 📅</span>
+          </div>
+        </div>
+
+        <!-- Warning / Tier Type Segmented Tabs -->
+        <div class="warning-type-tabs" style="display: flex; gap: 8px; margin-bottom: 15px; background: rgba(0,0,0,0.03); padding: 4px; border-radius: 24px; width: fit-content; border: 1px solid rgba(0,0,0,0.05); align-items: center; flex-wrap: wrap;">
+          <button type="button" id="tabTypeAll" class="type-tab active" onclick="setTierTabFilter('all')">
+            <i class="fas fa-border-all"></i> All Strikes
+            <span id="tabCountAll">0</span>
+          </button>
+          <button type="button" id="tabTypeRed" class="type-tab" onclick="setTierTabFilter('red')">
+            <i class="fas fa-fire-alt"></i> Red (&lt;30m)
+            <span id="tabCountRed">0</span>
+          </button>
+          <button type="button" id="tabTypeYellow" class="type-tab" onclick="setTierTabFilter('yellow')">
+            <i class="fas fa-bolt"></i> Yellow (30-60m)
+            <span id="tabCountYellow">0</span>
+          </button>
+          <button type="button" id="tabTypeGreen" class="type-tab" onclick="setTierTabFilter('green')">
+            <i class="fas fa-cloud-sun"></i> Green (60-90m)
+            <span id="tabCountGreen">0</span>
+          </button>
+          <button type="button" id="tabTypeArchived" class="type-tab" onclick="setTierTabFilter('archived')">
+            <i class="fas fa-archive"></i> Archived (&gt;90m)
+            <span id="tabCountArchived">0</span>
+          </button>
+        </div>
+
+        <!-- Universal Search with Voice & Match Mode -->
+        <div style="display:flex; flex-direction:column; gap:4px; margin-bottom: 14px;">
+          <div style="display:flex; align-items:center; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:0 12px; gap:8px;">
+            <i class="fas fa-search" style="color:#64748b;"></i>
+            <input type="text" id="searchInput" placeholder="Universal Search — district, date, time, coordinates, or strike ID..." onkeyup="handleSearchKey(event)" style="border:none; outline:none; padding:10px 0; flex:1; font-size:13px; font-family:inherit; background:transparent;">
+            <button type="button" id="searchMicBtn" onclick="startVoiceSearch()" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:16px; padding:6px;" title="Voice Search (Hindi/English)"><i class="fas fa-microphone"></i></button>
+          </div>
+          <div style="display:flex; gap:14px; font-size:12px; color:#64748b; align-items:center; padding-left:4px;">
+            <strong style="color:var(--accent);">Search Mode:</strong>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+              <input type="radio" name="searchMode" value="AND" checked onchange="applyFilters()"> Match All (AND)
+            </label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+              <input type="radio" name="searchMode" value="OR" onchange="applyFilters()"> Match Any (OR)
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <!-- Date From -->
+          <div class="fg" id="fgDateFrom">
+            <label><i class="fas fa-calendar-alt"></i> Date &amp; Time From</label>
+            <input type="datetime-local" id="dateFromInput" onchange="onCustomDateChange()">
+          </div>
+
+          <!-- Date To -->
+          <div class="fg" id="fgDateTo">
+            <label><i class="fas fa-calendar-alt"></i> Date &amp; Time To</label>
+            <input type="datetime-local" id="dateToInput" onchange="onCustomDateChange()">
+          </div>
+
+          <!-- District Multi-Select -->
+          <div class="fg multi-select-wrap">
+            <label><i class="fas fa-map-marker-alt"></i> Select Districts</label>
+            <div class="multi-select-btn" onclick="toggleDistrictDropdown()">
+              <span id="selectedDistrictsLabel">All Districts</span>
+              <i class="fas fa-chevron-down" style="font-size:10px; color:#64748b;"></i>
+            </div>
+            <div class="multi-select-dropdown" id="districtDropdown">
+              <input type="text" class="dist-search-input" id="distFilterSearch" placeholder="Type to search district..." onkeyup="filterDistrictList(this.value)">
+              <div style="display:flex; justify-content:space-between; padding:4px 6px; font-size:11px; border-bottom:1px solid #cbd5e1; margin-bottom:4px;">
+                <span style="color:#f59e0b; cursor:pointer; font-weight:700;" onclick="selectAllDistricts(true)">Select All</span>
+                <span style="color:#64748b; cursor:pointer; font-weight:700;" onclick="selectAllDistricts(false)">Clear</span>
+              </div>
+              <div id="districtListContainer">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Block Filter -->
+          <div class="fg" id="fgBlockFilter">
+            <label><i class="fas fa-th-large"></i> Select Block</label>
+            <select id="blockSelect" onchange="onBlockSelectChange(this.value)">
+              <option value="all">All Blocks</option>
+            </select>
+          </div>
+
+          <!-- Tier Filter Dropdown -->
+          <div class="fg">
+            <label><i class="fas fa-layer-group"></i> Alert Level / Tier</label>
+            <select id="tierSelect" onchange="applyFilters()">
+              <option value="all">All Alert Levels</option>
+              <option value="red">🔴 Red (&lt;30m)</option>
+              <option value="yellow">🟡 Yellow (30–60m)</option>
+              <option value="green">🟢 Green (60–90m)</option>
+              <option value="archived">⚪ Archived (&gt;90m)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-actions" style="margin-top:16px;">
+          <button type="button" class="btn-lr btn-primary" onclick="openDeepAnalysisModal()" style="background: linear-gradient(135deg, #f59e0b, #d97706); font-weight:800;"><i class="fas fa-bolt"></i> ⚡ Deep Analysis (District &amp; Block Report)</button>
+          <button type="button" class="btn-lr btn-primary" onclick="applyFilters()"><i class="fas fa-check"></i> Apply Filters</button>
+          <button type="button" class="btn-lr btn-reset" onclick="resetFilters()"><i class="fas fa-rotate-left"></i> Reset</button>
+          <button type="button" class="btn-lr btn-export" onclick="exportData('csv')"><i class="fas fa-file-csv"></i> Export CSV</button>
+          <button type="button" class="btn-lr btn-reset" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+          
+          <div class="auto-refresh-wrap">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="autoRefreshToggle" checked onchange="toggleAutoRefresh(this.checked)" style="accent-color:#f59e0b;">
+              Auto-Refresh (30s)
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── RESULTS SECTION ─── -->
+      <section class="results-section">
+        <div class="results-header" style="flex-wrap: wrap; gap: 12px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn-lr" id="btnTabDistBlocks" onclick="switchResultsView('distblocks')" style="font-weight:700; font-size:12px; border-radius:8px; padding:6px 14px; background:rgba(245, 158, 11, 0.25); border:1px solid #f59e0b; color:#fef08a; cursor:pointer;">
+              <i class="fas fa-sitemap"></i> District &amp; Blocks Report (जिला व प्रखंड)
+            </button>
+            <button type="button" class="btn-lr" id="btnTabIncidentLog" onclick="switchResultsView('incidentlog')" style="font-weight:700; font-size:12px; border-radius:8px; padding:6px 14px; background:rgba(255, 255, 255, 0.08); border:1px solid rgba(255, 255, 255, 0.15); color:#cbd5e1; cursor:pointer;">
+              <i class="fas fa-list-ol"></i> Strikes Incident Log (विस्तृत स्ट्राइक)
+            </button>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button type="button" class="btn-lr" onclick="openDeepAnalysisModal()" style="font-size:11.5px; padding:5px 12px; background:rgba(56, 189, 248, 0.15); border:1px solid #38bdf8; color:#38bdf8; font-weight:700; cursor:pointer;">
+              <i class="fas fa-compass"></i> Storm Track &amp; Vector
+            </button>
+            <div style="font-size:12px; color:#64748b; font-weight:600;">
+              Total <span id="recordCountLabel">0</span> strikes
+            </div>
+          </div>
+        </div>
+
+        <!-- On-Page District & Block-Wise Hierarchical Table -->
+        <div id="distBlockSectionWrap" style="display: block;">
+          <div style="padding: 10px 16px; background: rgba(15, 23, 42, 0.4); border-bottom: 1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#94a3b8;">
+            <span><i class="fas fa-info-circle" style="color:#f59e0b;"></i> Click <b>▶</b> to expand blocks breakdown for any district</span>
+            <span id="distBlockSummaryPill" style="font-weight:700; color:#f8fafc;">Analyzing...</span>
+          </div>
+          <div class="results-table-scroll">
+            <table class="results-table dam-table" id="onPageDistrictTable">
+              <thead>
+                <tr>
+                  <th style="width: 38px;"></th>
+                  <th>District Name</th>
+                  <th>Total Strikes</th>
+                  <th>🔴 &lt;30m</th>
+                  <th>🟡 30-60m</th>
+                  <th>🟢 60-90m</th>
+                  <th>⚪ &gt;90m</th>
+                  <th>Affected Blocks</th>
+                  <th>Primary Affected Block</th>
+                  <th>Threat Level</th>
+                  <th>Map Action</th>
+                </tr>
+              </thead>
+              <tbody id="onPageDistrictTableBody">
+                <tr>
+                  <td colspan="11" style="text-align:center; padding: 40px; color:#94a3b8;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:24px; color:#f59e0b; margin-bottom:8px; display:block;"></i>
+                    Analyzing district and block records...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Detailed Individual Incident Log View -->
+        <div id="incidentLogSectionWrap" style="display: none;">
+          <div class="results-table-scroll">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllRows(this.checked)"></th>
+                  <th>ID</th>
+                  <th>Strike Time (IST)</th>
+                  <th>District</th>
+                  <th>Block</th>
+                  <th>State</th>
+                  <th>Coordinates (Lat / Lng)</th>
+                  <th>Alert Tier</th>
+                  <th>Source</th>
+                  <th>Map Preview</th>
+                </tr>
+              </thead>
+              <tbody id="lightningTableBody">
+                <tr>
+                  <td colspan="10" style="text-align:center; padding: 40px; color:#94a3b8;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:24px; color:#f59e0b; margin-bottom:8px; display:block;"></i>
+                    Loading lightning records from database...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Controls -->
+          <div class="pagination-row">
+            <div>
+              Page <b id="currentPageLabel">1</b> of <b id="totalPagesLabel">1</b>
+            </div>
+            <div class="pagination-btns" id="paginationBtns">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Universal Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- ─── INTERACTIVE LEAFLET MAP MODAL ─── -->
+    <div class="modal-overlay" id="mapModal">
+      <div class="modal-box">
+        <div class="modal-hdr">
+          <h3><i class="fas fa-bolt" style="color:#f59e0b;"></i> Strike Spatial Preview — <span id="modalDistTitle">Patna</span></h3>
+          <button class="modal-close" onclick="closeMapModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="miniMap"></div>
+        </div>
+        <div class="modal-meta" id="modalMetaContent">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Universal Sidebar Container & Scripts -->
+    <div id="sidebar-container"></div>
+    <script src="js/sidebar_component.js?v=20261218_104050"></script>
+    <script src="js/footer_component.js?v=20261218_104050"></script>
+    <script src="js/districts.js?v=20261218_104050"></script>
+    <script src="js/lightningAnalysisEngine.js?v=20261218_104050"></script>
+    <script src="js/lightningRecords.js?v=20261218_104050"></script>
+    <script>
+      // Live IST Clock Updater for Weather X Portal
+      function updatePortalClock() {
+        const el = document.getElementById('portalClockIST');
+        if (el) {
+          const now = new Date();
+          el.textContent = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' IST';
+        }
+      }
+      setInterval(updatePortalClock, 1000);
+      updatePortalClock();
+    </script>
+  </body>
+</html>

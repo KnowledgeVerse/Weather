@@ -1,0 +1,728 @@
+{
+  "ok": true,
+  "products": [
+    {
+      "id": "lightning_clusters",
+      "label": "Lightning Clusters",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/lightning_clusters/"
+    },
+    {
+      "id": "lightning_strokes",
+      "label": "Lightning Strokes",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/lightning_strokes/"
+    },
+    {
+      "id": "lightning_status",
+      "label": "Lightning Status",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/lightning_status/"
+    },
+    {
+      "id": "lightning_diagnostics",
+      "label": "Lightning Diagnostics",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/lightning_diagnostics/"
+    },
+    {
+      "id": "administrative_boundaries",
+      "label": "Administrative Boundaries",
+      "group": "Boundaries and map themes",
+      "url": "/api/dashboard/products/administrative_boundaries/"
+    },
+    {
+      "id": "state_boundaries",
+      "label": "State Boundaries",
+      "group": "Boundaries and map themes",
+      "url": "/api/dashboard/products/state_boundaries/"
+    },
+    {
+      "id": "subdistrict_boundaries",
+      "label": "Subdistrict Boundaries",
+      "group": "Boundaries and map themes",
+      "url": "/api/dashboard/products/subdistrict_boundaries/"
+    },
+    {
+      "id": "state_cluster_summary",
+      "label": "State Cluster Summary",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/state_cluster_summary/"
+    },
+    {
+      "id": "nowcast_projections",
+      "label": "Nowcast Projections",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/nowcast_projections/"
+    },
+    {
+      "id": "storm_tracking",
+      "label": "Storm Tracking",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/storm_tracking/"
+    },
+    {
+      "id": "observed_lightning_history",
+      "label": "Observed Lightning History",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/observed_lightning_history/"
+    },
+    {
+      "id": "nowcast_prompt",
+      "label": "Nowcast Prompt",
+      "group": "Lightning clusters and forecasts",
+      "url": "/api/dashboard/products/nowcast_prompt/"
+    },
+    {
+      "id": "regional_verification",
+      "label": "Regional Verification",
+      "group": "Regional verification",
+      "url": "/api/dashboard/products/regional_verification/"
+    },
+    {
+      "id": "ingestion_status",
+      "label": "Ingestion Status",
+      "group": "Operational status and weather",
+      "url": "/api/dashboard/products/ingestion_status/"
+    },
+    {
+      "id": "archive_status",
+      "label": "Archive Status",
+      "group": "Operational status and weather",
+      "url": "/api/dashboard/products/archive_status/"
+    },
+    {
+      "id": "training_status",
+      "label": "Training Status",
+      "group": "Operational status and weather",
+      "url": "/api/dashboard/products/training_status/"
+    },
+    {
+      "id": "local_weather",
+      "label": "Local Weather",
+      "group": "Operational status and weather",
+      "url": "/api/dashboard/products/local_weather/"
+    },
+    {
+      "id": "radar_latest",
+      "label": "Radar Latest",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_latest/"
+    },
+    {
+      "id": "radar_inventory",
+      "label": "Radar Inventory",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_inventory/"
+    },
+    {
+      "id": "radar_stations",
+      "label": "Radar Stations",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_stations/"
+    },
+    {
+      "id": "radar_capabilities",
+      "label": "Radar Capabilities",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_capabilities/"
+    },
+    {
+      "id": "radar_reflectivity",
+      "label": "Radar Reflectivity",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_reflectivity/"
+    },
+    {
+      "id": "radar_reflectivity_raster",
+      "label": "Reflectivity \u00b7 GeoTIFF (numeric dBZ)",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_reflectivity_raster/",
+      "download_url": "/api/radar/reflectivity-raster/"
+    },
+    {
+      "id": "radar_rainfall",
+      "label": "Radar Rainfall",
+      "group": "Rainfall and hail",
+      "url": "/api/dashboard/products/radar_rainfall/"
+    },
+    {
+      "id": "radar_rainfall_nowcast",
+      "label": "Radar Rainfall Nowcast",
+      "group": "Rainfall and hail",
+      "url": "/api/dashboard/products/radar_rainfall_nowcast/"
+    },
+    {
+      "id": "radar_hail",
+      "label": "Radar Hail",
+      "group": "Rainfall and hail",
+      "url": "/api/dashboard/products/radar_hail/"
+    },
+    {
+      "id": "radar_radial_wind",
+      "label": "Radar Radial Wind",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_radial_wind/"
+    },
+    {
+      "id": "radar_vvp2",
+      "label": "Radar Vvp2",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_vvp2/"
+    },
+    {
+      "id": "radar_velocity_folding",
+      "label": "Radar Velocity Folding",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_velocity_folding/"
+    },
+    {
+      "id": "radar_radial_vectors",
+      "label": "Radar Radial Vectors",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_radial_vectors/"
+    },
+    {
+      "id": "radar_mosaic_plan",
+      "label": "Radar Mosaic Plan",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_mosaic_plan/"
+    },
+    {
+      "id": "radar_mosaic_raster",
+      "label": "Radar Mosaic Raster",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_mosaic_raster/"
+    },
+    {
+      "id": "radar_cluster_summary",
+      "label": "Radar Cluster Summary",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_cluster_summary/"
+    },
+    {
+      "id": "radar_derived_history",
+      "label": "Radar Derived History",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_derived_history/"
+    },
+    {
+      "id": "radar_volume_3d",
+      "label": "Radar Volume 3D",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_volume_3d/"
+    },
+    {
+      "id": "radar_maxz_image",
+      "label": "Radar Maxz Image",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_maxz_image/"
+    },
+    {
+      "id": "radar_maxz_animation",
+      "label": "Radar Maxz Animation",
+      "group": "Radar observations and diagnostics",
+      "url": "/api/dashboard/products/radar_maxz_animation/"
+    },
+    {
+      "id": "titan_health",
+      "label": "Titan Health",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_health/"
+    },
+    {
+      "id": "titan_scans",
+      "label": "Titan Scans",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_scans/"
+    },
+    {
+      "id": "titan_storms",
+      "label": "Titan Storms",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_storms/"
+    },
+    {
+      "id": "titan_tracks",
+      "label": "Titan Tracks",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_tracks/"
+    },
+    {
+      "id": "titan_forecasts",
+      "label": "Titan Forecasts",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_forecasts/"
+    },
+    {
+      "id": "titan_verification",
+      "label": "Titan Verification",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_verification/"
+    },
+    {
+      "id": "titan_configurations",
+      "label": "Titan Configurations",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_configurations/"
+    },
+    {
+      "id": "titan_observed_track",
+      "label": "Titan Observed Track",
+      "group": "TITAN tracking and forecasts",
+      "url": "/api/dashboard/products/titan_observed_track/"
+    },
+    {
+      "id": "advanced:velocity",
+      "label": "PPI-V \u00b7 Doppler radial velocity",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:velocity/"
+    },
+    {
+      "id": "advanced:dealiased_velocity",
+      "label": "Dealiased radial velocity",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:dealiased_velocity/"
+    },
+    {
+      "id": "advanced:storm_relative_velocity",
+      "label": "Storm-relative velocity",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:storm_relative_velocity/"
+    },
+    {
+      "id": "advanced:convergence",
+      "label": "Radial convergence",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:convergence/"
+    },
+    {
+      "id": "advanced:wind_shear",
+      "label": "Azimuthal wind shear",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:wind_shear/"
+    },
+    {
+      "id": "advanced:rotation",
+      "label": "Rotation / mesocyclone proxy",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:rotation/"
+    },
+    {
+      "id": "advanced:gust_front",
+      "label": "Gust-front guidance",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:gust_front/"
+    },
+    {
+      "id": "advanced:downburst",
+      "label": "Downburst guidance",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:downburst/"
+    },
+    {
+      "id": "advanced:turbulence",
+      "label": "PPI-W \u00b7 Doppler spectrum width",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:turbulence/"
+    },
+    {
+      "id": "advanced:hydrometeor",
+      "label": "Hydrometeor classification",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:hydrometeor/"
+    },
+    {
+      "id": "advanced:hail_confidence",
+      "label": "Dual-pol hail confidence",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:hail_confidence/"
+    },
+    {
+      "id": "advanced:rain_hail",
+      "label": "Rain / hail separation",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:rain_hail/"
+    },
+    {
+      "id": "advanced:kdp_rainfall",
+      "label": "KDP rainfall",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:kdp_rainfall/"
+    },
+    {
+      "id": "advanced:attenuation_corrected",
+      "label": "Attenuation-corrected reflectivity",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:attenuation_corrected/"
+    },
+    {
+      "id": "advanced:melting_layer",
+      "label": "Melting-layer / bright-band proxy",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:melting_layer/"
+    },
+    {
+      "id": "advanced:drop_size",
+      "label": "Drop-size / rainfall character",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:drop_size/"
+    },
+    {
+      "id": "advanced:echo_quality",
+      "label": "Meteorological echo quality",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:echo_quality/"
+    },
+    {
+      "id": "advanced:echo_tops",
+      "label": "Echo tops 20/30/40/50/55 dBZ",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:echo_tops/"
+    },
+    {
+      "id": "advanced:vil",
+      "label": "Vertically integrated liquid",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:vil/"
+    },
+    {
+      "id": "advanced:vil_density",
+      "label": "VIL density",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:vil_density/"
+    },
+    {
+      "id": "advanced:vertical_profile",
+      "label": "Vertical reflectivity profile",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:vertical_profile/"
+    },
+    {
+      "id": "advanced:convective_core",
+      "label": "Convective-core depth and volume",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:convective_core/"
+    },
+    {
+      "id": "advanced:max_dbz_height",
+      "label": "Maximum-reflectivity height",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:max_dbz_height/"
+    },
+    {
+      "id": "advanced:storm_tilt",
+      "label": "Storm tilt / vertical displacement",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:storm_tilt/"
+    },
+    {
+      "id": "advanced:updraft_bwer",
+      "label": "Updraft-column / BWER proxy",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:updraft_bwer/"
+    },
+    {
+      "id": "advanced:surface_rainfall_intensity",
+      "label": "SRI \u00b7 Surface rainfall intensity",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:surface_rainfall_intensity/"
+    },
+    {
+      "id": "advanced:rain_accumulation",
+      "label": "PAC / RAIN1 / RAIN24 \u00b7 Radar rainfall accumulation",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:rain_accumulation/"
+    },
+    {
+      "id": "advanced:gauge_adjusted_rainfall",
+      "label": "AWS-adjusted radar rainfall",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:gauge_adjusted_rainfall/"
+    },
+    {
+      "id": "advanced:radar_mosaic",
+      "label": "Multi-radar reflectivity mosaic",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:radar_mosaic/"
+    },
+    {
+      "id": "advanced:admin_rainfall",
+      "label": "State / district / block / village rainfall",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:admin_rainfall/"
+    },
+    {
+      "id": "advanced:rainfall_timing",
+      "label": "Rainfall arrival / cessation / duration",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:rainfall_timing/"
+    },
+    {
+      "id": "advanced:flash_flood",
+      "label": "Flash-flood / intense-rain guidance",
+      "group": "Advanced radar products",
+      "url": "/api/dashboard/products/advanced:flash_flood/"
+    },
+    {
+      "id": "ml:aws_wind_gust:10",
+      "label": "Aws Wind Gust \u00b7 +10 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:10/"
+    },
+    {
+      "id": "ml:aws_wind_gust:15",
+      "label": "Aws Wind Gust \u00b7 +15 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:15/"
+    },
+    {
+      "id": "ml:aws_wind_gust:20",
+      "label": "Aws Wind Gust \u00b7 +20 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:20/"
+    },
+    {
+      "id": "ml:aws_wind_gust:30",
+      "label": "Aws Wind Gust \u00b7 +30 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:30/"
+    },
+    {
+      "id": "ml:aws_wind_gust:45",
+      "label": "Aws Wind Gust \u00b7 +45 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:45/"
+    },
+    {
+      "id": "ml:aws_wind_gust:60",
+      "label": "Aws Wind Gust \u00b7 +60 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:60/"
+    },
+    {
+      "id": "ml:aws_wind_gust:90",
+      "label": "Aws Wind Gust \u00b7 +90 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:90/"
+    },
+    {
+      "id": "ml:aws_wind_gust:120",
+      "label": "Aws Wind Gust \u00b7 +120 min",
+      "group": "ML \u00b7 Aws Wind Gust",
+      "url": "/api/dashboard/products/ml:aws_wind_gust:120/"
+    },
+    {
+      "id": "ml:lightning_probability:10",
+      "label": "Lightning Probability \u00b7 +10 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:10/"
+    },
+    {
+      "id": "ml:lightning_probability:15",
+      "label": "Lightning Probability \u00b7 +15 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:15/"
+    },
+    {
+      "id": "ml:lightning_probability:20",
+      "label": "Lightning Probability \u00b7 +20 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:20/"
+    },
+    {
+      "id": "ml:lightning_probability:30",
+      "label": "Lightning Probability \u00b7 +30 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:30/"
+    },
+    {
+      "id": "ml:lightning_probability:45",
+      "label": "Lightning Probability \u00b7 +45 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:45/"
+    },
+    {
+      "id": "ml:lightning_probability:60",
+      "label": "Lightning Probability \u00b7 +60 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:60/"
+    },
+    {
+      "id": "ml:lightning_probability:90",
+      "label": "Lightning Probability \u00b7 +90 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:90/"
+    },
+    {
+      "id": "ml:lightning_probability:120",
+      "label": "Lightning Probability \u00b7 +120 min",
+      "group": "ML \u00b7 Lightning Probability",
+      "url": "/api/dashboard/products/ml:lightning_probability:120/"
+    },
+    {
+      "id": "ml:radar_reflectivity:10",
+      "label": "Radar Reflectivity \u00b7 +10 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:10/"
+    },
+    {
+      "id": "ml:radar_reflectivity:15",
+      "label": "Radar Reflectivity \u00b7 +15 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:15/"
+    },
+    {
+      "id": "ml:radar_reflectivity:20",
+      "label": "Radar Reflectivity \u00b7 +20 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:20/"
+    },
+    {
+      "id": "ml:radar_reflectivity:30",
+      "label": "Radar Reflectivity \u00b7 +30 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:30/"
+    },
+    {
+      "id": "ml:radar_reflectivity:45",
+      "label": "Radar Reflectivity \u00b7 +45 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:45/"
+    },
+    {
+      "id": "ml:radar_reflectivity:60",
+      "label": "Radar Reflectivity \u00b7 +60 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:60/"
+    },
+    {
+      "id": "ml:radar_reflectivity:90",
+      "label": "Radar Reflectivity \u00b7 +90 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:90/"
+    },
+    {
+      "id": "ml:radar_reflectivity:120",
+      "label": "Radar Reflectivity \u00b7 +120 min",
+      "group": "ML \u00b7 Radar Reflectivity",
+      "url": "/api/dashboard/products/ml:radar_reflectivity:120/"
+    },
+    {
+      "id": "ml:rainfall:10",
+      "label": "Rainfall \u00b7 +10 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:10/"
+    },
+    {
+      "id": "ml:rainfall:15",
+      "label": "Rainfall \u00b7 +15 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:15/"
+    },
+    {
+      "id": "ml:rainfall:20",
+      "label": "Rainfall \u00b7 +20 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:20/"
+    },
+    {
+      "id": "ml:rainfall:30",
+      "label": "Rainfall \u00b7 +30 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:30/"
+    },
+    {
+      "id": "ml:rainfall:45",
+      "label": "Rainfall \u00b7 +45 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:45/"
+    },
+    {
+      "id": "ml:rainfall:60",
+      "label": "Rainfall \u00b7 +60 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:60/"
+    },
+    {
+      "id": "ml:rainfall:90",
+      "label": "Rainfall \u00b7 +90 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:90/"
+    },
+    {
+      "id": "ml:rainfall:120",
+      "label": "Rainfall \u00b7 +120 min",
+      "group": "ML \u00b7 Rainfall",
+      "url": "/api/dashboard/products/ml:rainfall:120/"
+    },
+    {
+      "id": "ml:storm_cell:10",
+      "label": "Storm Cell \u00b7 +10 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:10/"
+    },
+    {
+      "id": "ml:storm_cell:15",
+      "label": "Storm Cell \u00b7 +15 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:15/"
+    },
+    {
+      "id": "ml:storm_cell:20",
+      "label": "Storm Cell \u00b7 +20 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:20/"
+    },
+    {
+      "id": "ml:storm_cell:30",
+      "label": "Storm Cell \u00b7 +30 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:30/"
+    },
+    {
+      "id": "ml:storm_cell:45",
+      "label": "Storm Cell \u00b7 +45 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:45/"
+    },
+    {
+      "id": "ml:storm_cell:60",
+      "label": "Storm Cell \u00b7 +60 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:60/"
+    },
+    {
+      "id": "ml:storm_cell:90",
+      "label": "Storm Cell \u00b7 +90 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:90/"
+    },
+    {
+      "id": "ml:storm_cell:120",
+      "label": "Storm Cell \u00b7 +120 min",
+      "group": "ML \u00b7 Storm Cell",
+      "url": "/api/dashboard/products/ml:storm_cell:120/"
+    },
+    {
+      "id": "regional_verification:lightning",
+      "label": "Regional Verification \u00b7 Lightning",
+      "group": "Regional verification",
+      "url": "/api/dashboard/products/regional_verification:lightning/"
+    },
+    {
+      "id": "regional_verification:rainfall",
+      "label": "Regional Verification \u00b7 Rainfall",
+      "group": "Regional verification",
+      "url": "/api/dashboard/products/regional_verification:rainfall/"
+    },
+    {
+      "id": "map_themes",
+      "label": "Map Themes",
+      "group": "Boundaries and map themes",
+      "url": "/api/dashboard/products/map_themes/"
+    }
+  ],
+  "product_count": 120,
+  "notice": "One product per request. Native scientific and feature limits apply. Map tiles load separately."
+}

@@ -1,0 +1,205 @@
+/* ══════════════════════════════════════════════════════════════════
+   css/radar_layer.css — IMD NOVA Doppler Radar & Hail Tracking Styles
+   ══════════════════════════════════════════════════════════════════ */
+
+.wls-radar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 12px;
+  margin-top: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: radarFadeIn 0.25s ease-out;
+}
+
+@keyframes radarFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wls-radar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  padding-bottom: 8px;
+}
+
+.wls-radar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.3px;
+}
+
+.wls-radar-title i {
+  color: #0284c7;
+}
+
+.wls-radar-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  background: rgba(14, 165, 233, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* Product Tabs */
+.wls-radar-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wls-radar-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7px 10px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  color: #cbd5e1;
+}
+
+.wls-radar-tab-btn:hover {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #f8fafc;
+}
+
+.wls-radar-tab-btn.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(3, 105, 161, 0.35));
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.wls-radar-tab-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.wls-radar-tab-sub {
+  font-size: 9.5px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* Companion Layers Switches */
+.wls-radar-subswitches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(30, 41, 59, 0.4);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wls-radar-subswitch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.wls-radar-subswitch-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Time Scrubber / Controls */
+.wls-radar-playback {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wls-radar-time-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.wls-radar-time-curr {
+  font-weight: 700;
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+}
+
+.wls-radar-slider {
+  width: 100%;
+  accent-color: #0ea5e9;
+  cursor: pointer;
+}
+
+.wls-radar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.wls-radar-act-btn {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.wls-radar-act-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+/* Colorbar Legend */
+.wls-radar-colorbar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wls-radar-cb-bar {
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(to right,
+    #40b4f0 0%, #1ebe50 20%, #f0d228 40%, #f58220 60%, #e11d48 80%, #c026d3 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wls-radar-cb-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #94a3b8;
+  font-weight: 600;
+}

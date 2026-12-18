@@ -1,0 +1,3255 @@
+{
+  "total_airports": 138,
+  "total_synop_stations": 40,
+  "airports": [
+    {
+      "icao": "VAAH",
+      "iata": "AMD",
+      "wmo": "42647",
+      "name": "Sardar Vallabhbhai Patel International Airport",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 23.0772,
+      "lon": 72.6347,
+      "elevation_m": 58,
+      "runways": [
+        {
+          "rwy": "05",
+          "heading": 50,
+          "lengthM": 3505
+        },
+        {
+          "rwy": "23",
+          "heading": 230,
+          "lengthM": 3505
+        }
+      ]
+    },
+    {
+      "icao": "VAAU",
+      "iata": "IXU",
+      "wmo": "",
+      "name": "Aurangabad Airport",
+      "city": "Aurangabad (Chh. Sambhajinagar)",
+      "state": "Maharashtra",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 19.8631,
+      "lon": 75.3981,
+      "elevation_m": 582,
+      "runways": []
+    },
+    {
+      "icao": "VABB",
+      "iata": "BOM",
+      "wmo": "43057",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 19.0896,
+      "lon": 72.8656,
+      "elevation_m": 14,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3445
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3445
+        },
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 2990
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 2990
+        }
+      ]
+    },
+    {
+      "icao": "VABJ",
+      "iata": "BHJ",
+      "wmo": "",
+      "name": "Bhuj Airport",
+      "city": "Bhuj",
+      "state": "Gujarat",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 21.2181,
+      "lon": 74.225,
+      "elevation_m": 244,
+      "runways": []
+    },
+    {
+      "icao": "VABO",
+      "iata": "BDQ",
+      "wmo": "",
+      "name": "Vadodara Airport",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 22.3362,
+      "lon": 73.2263,
+      "elevation_m": 39,
+      "runways": []
+    },
+    {
+      "icao": "VABP",
+      "iata": "BHO",
+      "wmo": "42667",
+      "name": "Raja Bhoj Airport",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 23.2875,
+      "lon": 77.3378,
+      "elevation_m": 523,
+      "runways": [
+        {
+          "rwy": "12",
+          "heading": 120,
+          "lengthM": 2744
+        },
+        {
+          "rwy": "30",
+          "heading": 300,
+          "lengthM": 2744
+        }
+      ]
+    },
+    {
+      "icao": "VABV",
+      "iata": "BHU",
+      "wmo": "",
+      "name": "Bhavnagar Airport",
+      "city": "Bhavnagar",
+      "state": "Gujarat",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 21.7522,
+      "lon": 72.1853,
+      "elevation_m": 12,
+      "runways": []
+    },
+    {
+      "icao": "VADU",
+      "iata": "DIU",
+      "wmo": "",
+      "name": "Diu Airport",
+      "city": "Diu",
+      "state": "Dadra & Nagar Haveli and Daman & Diu (UT)",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 20.7136,
+      "lon": 70.9214,
+      "elevation_m": 9,
+      "runways": []
+    },
+    {
+      "icao": "VAGD",
+      "iata": "GDB",
+      "wmo": "",
+      "name": "Gondia Airport",
+      "city": "Gondia",
+      "state": "Maharashtra",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 22.4636,
+      "lon": 70.0125,
+      "elevation_m": 21,
+      "runways": []
+    },
+    {
+      "icao": "VAHS",
+      "iata": "HSR",
+      "wmo": "",
+      "name": "Rajkot International Airport (Hirasar)",
+      "city": "Rajkot",
+      "state": "Gujarat",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 22.3789,
+      "lon": 71.0189,
+      "elevation_m": 136,
+      "runways": []
+    },
+    {
+      "icao": "VAID",
+      "iata": "IDR",
+      "wmo": "42667",
+      "name": "Devi Ahilyabai Holkar Airport",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 22.7217,
+      "lon": 75.8011,
+      "elevation_m": 564,
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 2750
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 2750
+        }
+      ]
+    },
+    {
+      "icao": "VAJB",
+      "iata": "JLR",
+      "wmo": "",
+      "name": "Jabalpur Airport",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 23.1778,
+      "lon": 80.0522,
+      "elevation_m": 495,
+      "runways": []
+    },
+    {
+      "icao": "VAJL",
+      "iata": "JLG",
+      "wmo": "",
+      "name": "Jalgaon Airport",
+      "city": "Jalgaon",
+      "state": "Maharashtra",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 20.9633,
+      "lon": 75.63,
+      "elevation_m": 234,
+      "runways": []
+    },
+    {
+      "icao": "VAJR",
+      "iata": "",
+      "wmo": "",
+      "name": "VAJR Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 24.8172,
+      "lon": 79.9192,
+      "elevation_m": 222,
+      "runways": []
+    },
+    {
+      "icao": "VAKJ",
+      "iata": "HJR",
+      "wmo": "",
+      "name": "Khajuraho Airport",
+      "city": "Khajuraho",
+      "state": "Madhya Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 16.6644,
+      "lon": 74.2817,
+      "elevation_m": 608,
+      "runways": []
+    },
+    {
+      "icao": "VAKP",
+      "iata": "KLH",
+      "wmo": "",
+      "name": "Kolhapur Airport",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 16.9856,
+      "lon": 73.3297,
+      "elevation_m": 91,
+      "runways": []
+    },
+    {
+      "icao": "VAKU",
+      "iata": "",
+      "wmo": "",
+      "name": "VAKU Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 23.2878,
+      "lon": 69.67,
+      "elevation_m": 82,
+      "runways": []
+    },
+    {
+      "icao": "VAND",
+      "iata": "NDC",
+      "wmo": "",
+      "name": "Shri Guru Gobind Singh Ji Airport",
+      "city": "Nanded",
+      "state": "Maharashtra",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 19.1835,
+      "lon": 77.3197,
+      "elevation_m": 374,
+      "runways": []
+    },
+    {
+      "icao": "VANM",
+      "iata": "NMI",
+      "wmo": "",
+      "name": "Navi Mumbai International Airport",
+      "city": "Navi Mumbai",
+      "state": "Maharashtra",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 18.9902,
+      "lon": 73.0694,
+      "elevation_m": 5,
+      "runways": []
+    },
+    {
+      "icao": "VANP",
+      "iata": "NAG",
+      "wmo": "42867",
+      "name": "Dr. Babasaheb Ambedkar International Airport",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 21.0922,
+      "lon": 79.0472,
+      "elevation_m": 315,
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 3200
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 3200
+        }
+      ]
+    },
+    {
+      "icao": "VAOU",
+      "iata": "",
+      "wmo": "",
+      "name": "VAOU Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 19.8631,
+      "lon": 75.3981,
+      "elevation_m": 582,
+      "runways": []
+    },
+    {
+      "icao": "VAOZ",
+      "iata": "ISK",
+      "wmo": "",
+      "name": "Nashik Airport",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 20.1192,
+      "lon": 73.9135,
+      "elevation_m": 579,
+      "runways": []
+    },
+    {
+      "icao": "VAPO",
+      "iata": "PNQ",
+      "wmo": "43063",
+      "name": "Pune Airport",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 18.5822,
+      "lon": 73.9197,
+      "elevation_m": 592,
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2539
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2539
+        }
+      ]
+    },
+    {
+      "icao": "VAPR",
+      "iata": "PBD",
+      "wmo": "",
+      "name": "Porbandar Airport",
+      "city": "Porbandar",
+      "state": "Gujarat",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 21.6486,
+      "lon": 69.6572,
+      "elevation_m": 7,
+      "runways": []
+    },
+    {
+      "icao": "VARK",
+      "iata": "RAJ",
+      "wmo": "",
+      "name": "Rajkot Airport (old)",
+      "city": "Rajkot",
+      "state": "Gujarat",
+      "type": "Domestic",
+      "operational": "No",
+      "lat": 22.3092,
+      "lon": 70.7794,
+      "elevation_m": 135,
+      "runways": []
+    },
+    {
+      "icao": "VARP",
+      "iata": "",
+      "wmo": "",
+      "name": "VARP Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 21.1804,
+      "lon": 81.7388,
+      "elevation_m": 317,
+      "runways": []
+    },
+    {
+      "icao": "VASD",
+      "iata": "SAG",
+      "wmo": "",
+      "name": "Shirdi Airport",
+      "city": "Shirdi",
+      "state": "Maharashtra",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 19.6892,
+      "lon": 74.3794,
+      "elevation_m": 568,
+      "runways": []
+    },
+    {
+      "icao": "VASL",
+      "iata": "SSE",
+      "wmo": "",
+      "name": "Solapur Airport",
+      "city": "Solapur",
+      "state": "Maharashtra",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 17.6292,
+      "lon": 75.9347,
+      "elevation_m": 484,
+      "runways": []
+    },
+    {
+      "icao": "VASU",
+      "iata": "STV",
+      "wmo": "",
+      "name": "Surat International Airport",
+      "city": "Surat",
+      "state": "Gujarat",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 21.1141,
+      "lon": 72.7418,
+      "elevation_m": 5,
+      "runways": []
+    },
+    {
+      "icao": "VAUD",
+      "iata": "UDR",
+      "wmo": "",
+      "name": "Maharana Pratap Airport",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 24.6177,
+      "lon": 73.8961,
+      "elevation_m": 513,
+      "runways": []
+    },
+    {
+      "icao": "VEAB",
+      "iata": "IXD",
+      "wmo": "",
+      "name": "Prayagraj Airport",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 25.4403,
+      "lon": 81.7339,
+      "elevation_m": 98,
+      "runways": []
+    },
+    {
+      "icao": "VEAN",
+      "iata": "",
+      "wmo": "",
+      "name": "VEAN Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 23.63,
+      "lon": 87.24,
+      "elevation_m": 73,
+      "runways": []
+    },
+    {
+      "icao": "VEAT",
+      "iata": "IXA",
+      "wmo": "",
+      "name": "Maharaja Bir Bikram Airport",
+      "city": "Agartala",
+      "state": "Tripura",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 23.887,
+      "lon": 91.2405,
+      "elevation_m": 15,
+      "runways": []
+    },
+    {
+      "icao": "VEAY",
+      "iata": "AYJ",
+      "wmo": "",
+      "name": "Maharishi Valmiki International Airport",
+      "city": "Ayodhya",
+      "state": "Uttar Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 26.7483,
+      "lon": 82.1558,
+      "elevation_m": 103,
+      "runways": []
+    },
+    {
+      "icao": "VEAZ",
+      "iata": "",
+      "wmo": "",
+      "name": "Turial Airport",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "type": "Domestic",
+      "operational": "No",
+      "lat": 23.8408,
+      "lon": 92.6192,
+      "elevation_m": 305,
+      "runways": []
+    },
+    {
+      "icao": "VEBD",
+      "iata": "IXB",
+      "wmo": "42398",
+      "name": "Bagdogra International Airport",
+      "city": "Siliguri",
+      "state": "West Bengal",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 26.6812,
+      "lon": 88.3286,
+      "elevation_m": 87,
+      "runways": [
+        {
+          "rwy": "18",
+          "heading": 180,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "36",
+          "heading": 360,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "icao": "VEBI",
+      "iata": "SHL",
+      "wmo": "42475",
+      "name": "Shillong Airport",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 25.4522,
+      "lon": 82.8593,
+      "elevation_m": 81,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2745
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2745
+        }
+      ]
+    },
+    {
+      "icao": "VEBK",
+      "iata": "",
+      "wmo": "",
+      "name": "Bokaro Airport",
+      "city": "Bokaro",
+      "state": "Jharkhand",
+      "type": "State/Private",
+      "operational": "No",
+      "lat": 23.64,
+      "lon": 86.15,
+      "elevation_m": 216,
+      "runways": []
+    },
+    {
+      "icao": "VEBN",
+      "iata": "VNS",
+      "wmo": "",
+      "name": "Lal Bahadur Shastri Airport",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 25.4524,
+      "lon": 82.8593,
+      "elevation_m": 81,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2745
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2745
+        }
+      ]
+    },
+    {
+      "icao": "VEBS",
+      "iata": "BBI",
+      "wmo": "42971",
+      "name": "Biju Patnaik Airport",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 20.2444,
+      "lon": 85.8178,
+      "elevation_m": 42,
+      "runways": [
+        {
+          "rwy": "01",
+          "heading": 10,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "19",
+          "heading": 190,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "icao": "VEBU",
+      "iata": "PAB",
+      "wmo": "",
+      "name": "Bilasa Devi Kevat Airport",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 27.5,
+      "lon": 81.6,
+      "elevation_m": 122,
+      "runways": []
+    },
+    {
+      "icao": "VECC",
+      "iata": "CCU",
+      "wmo": "42809",
+      "name": "Netaji Subhas Chandra Bose International Airport",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 22.652,
+      "lon": 88.4467,
+      "elevation_m": 5,
+      "runways": [
+        {
+          "rwy": "01R",
+          "heading": 10,
+          "lengthM": 3627
+        },
+        {
+          "rwy": "19L",
+          "heading": 190,
+          "lengthM": 3627
+        },
+        {
+          "rwy": "01L",
+          "heading": 10,
+          "lengthM": 3190
+        },
+        {
+          "rwy": "19R",
+          "heading": 190,
+          "lengthM": 3190
+        }
+      ]
+    },
+    {
+      "icao": "VECD",
+      "iata": "",
+      "wmo": "",
+      "name": "VECD Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 23.85,
+      "lon": 87.8,
+      "elevation_m": 37,
+      "runways": []
+    },
+    {
+      "icao": "VECG",
+      "iata": "",
+      "wmo": "",
+      "name": "VECG Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 23.83,
+      "lon": 84.18,
+      "elevation_m": 238,
+      "runways": []
+    },
+    {
+      "icao": "VECO",
+      "iata": "COH",
+      "wmo": "",
+      "name": "Cooch Behar Airport",
+      "city": "Cooch Behar",
+      "state": "West Bengal",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 26.3317,
+      "lon": 89.4678,
+      "elevation_m": 42,
+      "runways": []
+    },
+    {
+      "icao": "VEDH",
+      "iata": "DBR",
+      "wmo": "42391",
+      "name": "Darbhanga Airport",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.1969,
+      "lon": 85.9189,
+      "elevation_m": 55,
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "icao": "VEDO",
+      "iata": "DGH",
+      "wmo": "",
+      "name": "Deoghar Airport",
+      "city": "Deoghar",
+      "state": "Jharkhand",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 23.6214,
+      "lon": 87.2417,
+      "elevation_m": 70,
+      "runways": []
+    },
+    {
+      "icao": "VEDZ",
+      "iata": "DEP",
+      "wmo": "",
+      "name": "Daporijo Airport",
+      "city": "Daporijo",
+      "state": "Arunachal Pradesh",
+      "type": "Domestic",
+      "operational": "No",
+      "lat": 27.98,
+      "lon": 94.22,
+      "elevation_m": 229,
+      "runways": []
+    },
+    {
+      "icao": "VEGK",
+      "iata": "GOP",
+      "wmo": "",
+      "name": "Gorakhpur Airport",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.74,
+      "lon": 83.45,
+      "elevation_m": 78,
+      "runways": []
+    },
+    {
+      "icao": "VEGT",
+      "iata": "GAU",
+      "wmo": "42410",
+      "name": "Lokpriya Gopinath Bordoloi International Airport",
+      "city": "Guwahati",
+      "state": "Assam",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 26.1061,
+      "lon": 91.5859,
+      "elevation_m": 49,
+      "runways": [
+        {
+          "rwy": "02",
+          "heading": 20,
+          "lengthM": 3110
+        },
+        {
+          "rwy": "20",
+          "heading": 200,
+          "lengthM": 3110
+        }
+      ]
+    },
+    {
+      "icao": "VEGY",
+      "iata": "GAY",
+      "wmo": "42591",
+      "name": "Gaya Airport",
+      "city": "Gaya",
+      "state": "Bihar",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 24.7443,
+      "lon": 84.9512,
+      "elevation_m": 116,
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2286
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2286
+        }
+      ]
+    },
+    {
+      "icao": "VEIM",
+      "iata": "IMF",
+      "wmo": "",
+      "name": "Bir Tikendrajit International Airport",
+      "city": "Imphal",
+      "state": "Manipur",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 24.76,
+      "lon": 93.8967,
+      "elevation_m": 775,
+      "runways": []
+    },
+    {
+      "icao": "VEJH",
+      "iata": "JRG",
+      "wmo": "",
+      "name": "Veer Surendra Sai Airport",
+      "city": "Jharsuguda",
+      "state": "Odisha",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 21.9142,
+      "lon": 84.0506,
+      "elevation_m": 228,
+      "runways": []
+    },
+    {
+      "icao": "VEJP",
+      "iata": "PYB",
+      "wmo": "",
+      "name": "Jeypore Airport",
+      "city": "Jeypore",
+      "state": "Odisha",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 24.5,
+      "lon": 86.6,
+      "elevation_m": 253,
+      "runways": []
+    },
+    {
+      "icao": "VEJT",
+      "iata": "JRH",
+      "wmo": "",
+      "name": "Jorhat Airport",
+      "city": "Jorhat",
+      "state": "Assam",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.7319,
+      "lon": 94.1755,
+      "elevation_m": 87,
+      "runways": []
+    },
+    {
+      "icao": "VEKH",
+      "iata": "",
+      "wmo": "",
+      "name": "VEKH Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 24.98,
+      "lon": 93.2,
+      "elevation_m": 46,
+      "runways": []
+    },
+    {
+      "icao": "VEKI",
+      "iata": "KBK",
+      "wmo": "",
+      "name": "Kushinagar International Airport",
+      "city": "Kushinagar",
+      "state": "Uttar Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 26.7725,
+      "lon": 83.9028,
+      "elevation_m": 79,
+      "runways": []
+    },
+    {
+      "icao": "VEKM",
+      "iata": "",
+      "wmo": "",
+      "name": "VEKM Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 24.3,
+      "lon": 92.0,
+      "elevation_m": 24,
+      "runways": []
+    },
+    {
+      "icao": "VEKU",
+      "iata": "IXS",
+      "wmo": "",
+      "name": "Silchar Airport",
+      "city": "Silchar",
+      "state": "Assam",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 24.9128,
+      "lon": 92.9792,
+      "elevation_m": 107,
+      "runways": []
+    },
+    {
+      "icao": "VELR",
+      "iata": "IXI",
+      "wmo": "",
+      "name": "Lilabari Airport",
+      "city": "North Lakhimpur",
+      "state": "Assam",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 27.2958,
+      "lon": 94.0978,
+      "elevation_m": 101,
+      "runways": []
+    },
+    {
+      "icao": "VEMN",
+      "iata": "DIB",
+      "wmo": "",
+      "name": "Dibrugarh Airport",
+      "city": "Dibrugarh",
+      "state": "Assam",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 27.4839,
+      "lon": 95.0178,
+      "elevation_m": 110,
+      "runways": []
+    },
+    {
+      "icao": "VEMR",
+      "iata": "DMU",
+      "wmo": "",
+      "name": "Dimapur Airport",
+      "city": "Dimapur",
+      "state": "Nagaland",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 25.8839,
+      "lon": 93.7711,
+      "elevation_m": 148,
+      "runways": []
+    },
+    {
+      "icao": "VEMZ",
+      "iata": "MZU",
+      "wmo": "",
+      "name": "Muzaffarpur Airport",
+      "city": "Muzaffarpur",
+      "state": "Bihar",
+      "type": "State/Private",
+      "operational": "No",
+      "lat": 26.0,
+      "lon": 89.9,
+      "elevation_m": 52,
+      "runways": []
+    },
+    {
+      "icao": "VEPG",
+      "iata": "IXT",
+      "wmo": "",
+      "name": "Pasighat Airport",
+      "city": "Pasighat",
+      "state": "Arunachal Pradesh",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 28.0683,
+      "lon": 95.3347,
+      "elevation_m": 157,
+      "runways": []
+    },
+    {
+      "icao": "VEPT",
+      "iata": "PAT",
+      "wmo": "42492",
+      "name": "Jay Prakash Narayan Airport",
+      "city": "Patna",
+      "state": "Bihar",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 25.5913,
+      "lon": 85.088,
+      "elevation_m": 52,
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 2074
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 2074
+        }
+      ]
+    },
+    {
+      "icao": "VEPY",
+      "iata": "PYG",
+      "wmo": "",
+      "name": "Pakyong Airport",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 27.2289,
+      "lon": 88.5878,
+      "elevation_m": 1416,
+      "runways": []
+    },
+    {
+      "icao": "VERC",
+      "iata": "IXR",
+      "wmo": "42754",
+      "name": "Birsa Munda Airport",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 23.3143,
+      "lon": 85.3218,
+      "elevation_m": 655,
+      "runways": [
+        {
+          "rwy": "13",
+          "heading": 130,
+          "lengthM": 2748
+        },
+        {
+          "rwy": "31",
+          "heading": 310,
+          "lengthM": 2748
+        }
+      ]
+    },
+    {
+      "icao": "VERL",
+      "iata": "",
+      "wmo": "",
+      "name": "Raxaul Airport",
+      "city": "Raxaul",
+      "state": "Bihar",
+      "type": "State/Private",
+      "operational": "No",
+      "lat": 22.2575,
+      "lon": 84.8142,
+      "elevation_m": 200,
+      "runways": []
+    },
+    {
+      "icao": "VETU",
+      "iata": "",
+      "wmo": "",
+      "name": "VETU Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 27.9406,
+      "lon": 96.1342,
+      "elevation_m": 214,
+      "runways": []
+    },
+    {
+      "icao": "VETZ",
+      "iata": "TEZ",
+      "wmo": "",
+      "name": "Tezpur Airport",
+      "city": "Tezpur",
+      "state": "Assam",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.7092,
+      "lon": 92.7972,
+      "elevation_m": 73,
+      "runways": []
+    },
+    {
+      "icao": "VEZO",
+      "iata": "ZER",
+      "wmo": "",
+      "name": "Ziro Airport",
+      "city": "Ziro",
+      "state": "Arunachal Pradesh",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 27.5939,
+      "lon": 93.8294,
+      "elevation_m": 1567,
+      "runways": []
+    },
+    {
+      "icao": "VIAG",
+      "iata": "AGR",
+      "wmo": "",
+      "name": "Agra Airport",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 27.1558,
+      "lon": 77.9609,
+      "elevation_m": 169,
+      "runways": []
+    },
+    {
+      "icao": "VIAL",
+      "iata": "",
+      "wmo": "",
+      "name": "VIAL Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 27.9,
+      "lon": 78.1,
+      "elevation_m": 177,
+      "runways": []
+    },
+    {
+      "icao": "VIAR",
+      "iata": "ATQ",
+      "wmo": "42071",
+      "name": "Sri Guru Ram Dass Jee International Airport",
+      "city": "Amritsar",
+      "state": "Punjab",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 31.7096,
+      "lon": 74.7973,
+      "elevation_m": 230,
+      "runways": [
+        {
+          "rwy": "16",
+          "heading": 160,
+          "lengthM": 3658
+        },
+        {
+          "rwy": "34",
+          "heading": 340,
+          "lengthM": 3658
+        }
+      ]
+    },
+    {
+      "icao": "VIBK",
+      "iata": "BKB",
+      "wmo": "",
+      "name": "Bikaner Airport",
+      "city": "Bikaner",
+      "state": "Rajasthan",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 28.0706,
+      "lon": 73.2064,
+      "elevation_m": 229,
+      "runways": []
+    },
+    {
+      "icao": "VIBL",
+      "iata": "",
+      "wmo": "",
+      "name": "VIBL Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 28.4222,
+      "lon": 79.4489,
+      "elevation_m": 172,
+      "runways": []
+    },
+    {
+      "icao": "VIBT",
+      "iata": "BUP",
+      "wmo": "",
+      "name": "Bathinda Airport",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 30.22,
+      "lon": 74.95,
+      "elevation_m": 210,
+      "runways": []
+    },
+    {
+      "icao": "VICG",
+      "iata": "IXC",
+      "wmo": "",
+      "name": "Shaheed Bhagat Singh International Airport",
+      "city": "Chandigarh",
+      "state": "Chandigarh (UT)",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 30.6735,
+      "lon": 76.7885,
+      "elevation_m": 308,
+      "runways": []
+    },
+    {
+      "icao": "VIDN",
+      "iata": "DED",
+      "wmo": "42111",
+      "name": "Jolly Grant Airport",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 30.1897,
+      "lon": 78.1803,
+      "elevation_m": 558,
+      "runways": [
+        {
+          "rwy": "08",
+          "heading": 80,
+          "lengthM": 2140
+        },
+        {
+          "rwy": "26",
+          "heading": 260,
+          "lengthM": 2140
+        }
+      ]
+    },
+    {
+      "icao": "VIDP",
+      "iata": "DEL",
+      "wmo": "42182",
+      "name": "Indira Gandhi International Airport",
+      "city": "Delhi NCR",
+      "state": "Delhi (UT)",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 28.5562,
+      "lon": 77.1,
+      "elevation_m": 237,
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 3810
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 3810
+        },
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2816
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2816
+        },
+        {
+          "rwy": "11",
+          "heading": 110,
+          "lengthM": 4430
+        },
+        {
+          "rwy": "29",
+          "heading": 290,
+          "lengthM": 4430
+        }
+      ]
+    },
+    {
+      "icao": "VIGG",
+      "iata": "DHM",
+      "wmo": "",
+      "name": "Kangra Airport",
+      "city": "Kangra",
+      "state": "Himachal Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 32.1651,
+      "lon": 76.2634,
+      "elevation_m": 770,
+      "runways": []
+    },
+    {
+      "icao": "VIGR",
+      "iata": "GWL",
+      "wmo": "",
+      "name": "Rajmata Vijaya Raje Scindia Airport",
+      "city": "Gwalior",
+      "state": "Madhya Pradesh",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.2933,
+      "lon": 78.2278,
+      "elevation_m": 188,
+      "runways": []
+    },
+    {
+      "icao": "VIHR",
+      "iata": "HSS",
+      "wmo": "",
+      "name": "Hisar Airport",
+      "city": "Hisar",
+      "state": "Haryana",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 29.18,
+      "lon": 75.75,
+      "elevation_m": 213,
+      "runways": []
+    },
+    {
+      "icao": "VIJO",
+      "iata": "JDH",
+      "wmo": "",
+      "name": "Jodhpur Airport",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.2511,
+      "lon": 73.0486,
+      "elevation_m": 219,
+      "runways": []
+    },
+    {
+      "icao": "VIJP",
+      "iata": "JAI",
+      "wmo": "42348",
+      "name": "Jaipur International Airport",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 26.8242,
+      "lon": 75.8122,
+      "elevation_m": 385,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3500
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3500
+        }
+      ]
+    },
+    {
+      "icao": "VIJR",
+      "iata": "JSA",
+      "wmo": "",
+      "name": "Jaisalmer Airport",
+      "city": "Jaisalmer",
+      "state": "Rajasthan",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.8887,
+      "lon": 70.8653,
+      "elevation_m": 241,
+      "runways": []
+    },
+    {
+      "icao": "VIJU",
+      "iata": "IXJ",
+      "wmo": "",
+      "name": "Jammu Airport",
+      "city": "Jammu",
+      "state": "Jammu & Kashmir (UT)",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 32.6891,
+      "lon": 74.8374,
+      "elevation_m": 314,
+      "runways": []
+    },
+    {
+      "icao": "VIKA",
+      "iata": "KNU",
+      "wmo": "",
+      "name": "Kanpur Airport (Chakeri)",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 26.44,
+      "lon": 80.35,
+      "elevation_m": 125,
+      "runways": []
+    },
+    {
+      "icao": "VIKG",
+      "iata": "KQH",
+      "wmo": "",
+      "name": "Kishangarh Airport",
+      "city": "Ajmer",
+      "state": "Rajasthan",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 26.6006,
+      "lon": 74.8144,
+      "elevation_m": 433,
+      "runways": []
+    },
+    {
+      "icao": "VIKL",
+      "iata": "",
+      "wmo": "",
+      "name": "VIKL Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 31.8767,
+      "lon": 77.1544,
+      "elevation_m": 1084,
+      "runways": []
+    },
+    {
+      "icao": "VIKO",
+      "iata": "KTU",
+      "wmo": "",
+      "name": "Kota Airport",
+      "city": "Kota",
+      "state": "Rajasthan",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 25.1603,
+      "lon": 75.8456,
+      "elevation_m": 273,
+      "runways": []
+    },
+    {
+      "icao": "VILH",
+      "iata": "IXL",
+      "wmo": "",
+      "name": "Kushok Bakula Rimpochee Airport",
+      "city": "Leh",
+      "state": "Ladakh (UT)",
+      "type": "Domestic (CE)",
+      "operational": "Yes",
+      "lat": 34.1359,
+      "lon": 77.5465,
+      "elevation_m": 3256,
+      "runways": []
+    },
+    {
+      "icao": "VILK",
+      "iata": "LKO",
+      "wmo": "42369",
+      "name": "Chaudhary Charan Singh International Airport",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 26.7606,
+      "lon": 80.8893,
+      "elevation_m": 123,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2744
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2744
+        }
+      ]
+    },
+    {
+      "icao": "VIND",
+      "iata": "DXN",
+      "wmo": "",
+      "name": "Noida International Airport",
+      "city": "Noida (Jewar)",
+      "state": "Uttar Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 28.1833,
+      "lon": 77.5833,
+      "elevation_m": 205,
+      "runways": []
+    },
+    {
+      "icao": "VIPK",
+      "iata": "IXP",
+      "wmo": "",
+      "name": "Pathankot Airport",
+      "city": "Pathankot",
+      "state": "Punjab",
+      "type": "Domestic (CE)",
+      "operational": "No",
+      "lat": 32.23,
+      "lon": 75.63,
+      "elevation_m": 271,
+      "runways": []
+    },
+    {
+      "icao": "VIPT",
+      "iata": "PGH",
+      "wmo": "",
+      "name": "Pantnagar Airport",
+      "city": "Pantnagar",
+      "state": "Uttarakhand",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 29.0333,
+      "lon": 79.4736,
+      "elevation_m": 233,
+      "runways": []
+    },
+    {
+      "icao": "VISM",
+      "iata": "SLV",
+      "wmo": "",
+      "name": "Shimla Airport",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 31.0818,
+      "lon": 77.0678,
+      "elevation_m": 1547,
+      "runways": []
+    },
+    {
+      "icao": "VISR",
+      "iata": "SXR",
+      "wmo": "42027",
+      "name": "Srinagar International Airport",
+      "city": "Srinagar",
+      "state": "Jammu & Kashmir (UT)",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 33.9871,
+      "lon": 74.7741,
+      "elevation_m": 1655,
+      "runways": [
+        {
+          "rwy": "13",
+          "heading": 130,
+          "lengthM": 3688
+        },
+        {
+          "rwy": "31",
+          "heading": 310,
+          "lengthM": 3688
+        }
+      ]
+    },
+    {
+      "icao": "VITH",
+      "iata": "",
+      "wmo": "",
+      "name": "VITH Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 34.55,
+      "lon": 76.13,
+      "elevation_m": 3048,
+      "runways": []
+    },
+    {
+      "icao": "VITY",
+      "iata": "",
+      "wmo": "",
+      "name": "VITY Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 25.59,
+      "lon": 85.08,
+      "elevation_m": 52,
+      "runways": []
+    },
+    {
+      "icao": "VOAK",
+      "iata": "",
+      "wmo": "",
+      "name": "VOAK Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 20.6986,
+      "lon": 77.0586,
+      "elevation_m": 305,
+      "runways": []
+    },
+    {
+      "icao": "VOAT",
+      "iata": "AGX",
+      "wmo": "",
+      "name": "Agatti Airport",
+      "city": "Agatti Island",
+      "state": "Lakshadweep (UT)",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 11.45,
+      "lon": 79.7,
+      "elevation_m": 34,
+      "runways": []
+    },
+    {
+      "icao": "VOBG",
+      "iata": "",
+      "wmo": "",
+      "name": "HAL Airport",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 12.95,
+      "lon": 77.6682,
+      "elevation_m": 888,
+      "runways": []
+    },
+    {
+      "icao": "VOBL",
+      "iata": "BLR",
+      "wmo": "43295",
+      "name": "Kempegowda International Airport",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 13.1986,
+      "lon": 77.7066,
+      "elevation_m": 915,
+      "runways": [
+        {
+          "rwy": "09L",
+          "heading": 90,
+          "lengthM": 4000
+        },
+        {
+          "rwy": "27R",
+          "heading": 270,
+          "lengthM": 4000
+        }
+      ]
+    },
+    {
+      "icao": "VOBM",
+      "iata": "IXG",
+      "wmo": "",
+      "name": "Belagavi Airport",
+      "city": "Belagavi",
+      "state": "Karnataka",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 15.8592,
+      "lon": 74.6183,
+      "elevation_m": 762,
+      "runways": []
+    },
+    {
+      "icao": "VOBR",
+      "iata": "IXX",
+      "wmo": "",
+      "name": "Bidar Airport",
+      "city": "Bidar",
+      "state": "Karnataka",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 17.88,
+      "lon": 77.53,
+      "elevation_m": 664,
+      "runways": []
+    },
+    {
+      "icao": "VOBZ",
+      "iata": "VGA",
+      "wmo": "",
+      "name": "Vijayawada Airport",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 16.5304,
+      "lon": 80.7968,
+      "elevation_m": 25,
+      "runways": []
+    },
+    {
+      "icao": "VOCB",
+      "iata": "CJB",
+      "wmo": "",
+      "name": "Coimbatore International Airport",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 11.0299,
+      "lon": 77.0434,
+      "elevation_m": 402,
+      "runways": []
+    },
+    {
+      "icao": "VOCI",
+      "iata": "COK",
+      "wmo": "43353",
+      "name": "Cochin International Airport",
+      "city": "Kochi",
+      "state": "Kerala",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 10.152,
+      "lon": 76.4019,
+      "elevation_m": 9,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3400
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3400
+        }
+      ]
+    },
+    {
+      "icao": "VOCL",
+      "iata": "CCJ",
+      "wmo": "43314",
+      "name": "Kozhikode International Airport",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 11.1368,
+      "lon": 75.9553,
+      "elevation_m": 104,
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2860
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2860
+        }
+      ]
+    },
+    {
+      "icao": "VOCP",
+      "iata": "CDP",
+      "wmo": "",
+      "name": "Kadapa Airport",
+      "city": "Kadapa",
+      "state": "Andhra Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 14.51,
+      "lon": 78.7725,
+      "elevation_m": 131,
+      "runways": []
+    },
+    {
+      "icao": "VODG",
+      "iata": "",
+      "wmo": "",
+      "name": "VODG Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 18.0,
+      "lon": 79.6,
+      "elevation_m": 290,
+      "runways": []
+    },
+    {
+      "icao": "VODK",
+      "iata": "",
+      "wmo": "",
+      "name": "Donakonda Airport",
+      "city": "Donakonda",
+      "state": "Andhra Pradesh",
+      "type": "Domestic",
+      "operational": "No",
+      "lat": 15.7956,
+      "lon": 79.5081,
+      "elevation_m": 137,
+      "runways": []
+    },
+    {
+      "icao": "VOGA",
+      "iata": "GOX",
+      "wmo": "",
+      "name": "Manohar International Airport",
+      "city": "Mopa",
+      "state": "Goa",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 15.7667,
+      "lon": 73.8667,
+      "elevation_m": 169,
+      "runways": []
+    },
+    {
+      "icao": "VOGB",
+      "iata": "GBI",
+      "wmo": "",
+      "name": "Kalaburagi Airport",
+      "city": "Kalaburagi",
+      "state": "Karnataka",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 15.86,
+      "lon": 76.95,
+      "elevation_m": 472,
+      "runways": []
+    },
+    {
+      "icao": "VOGO",
+      "iata": "GOI",
+      "wmo": "",
+      "name": "Dabolim Airport",
+      "city": "Dabolim",
+      "state": "Goa",
+      "type": "International (CE)",
+      "operational": "Yes",
+      "lat": 15.3808,
+      "lon": 73.8314,
+      "elevation_m": 56,
+      "runways": []
+    },
+    {
+      "icao": "VOHB",
+      "iata": "HBX",
+      "wmo": "",
+      "name": "Hubli Airport",
+      "city": "Hubli",
+      "state": "Karnataka",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 15.3617,
+      "lon": 75.0849,
+      "elevation_m": 661,
+      "runways": []
+    },
+    {
+      "icao": "VOHK",
+      "iata": "",
+      "wmo": "",
+      "name": "VOHK Airport",
+      "city": "",
+      "state": "India",
+      "type": "Airport",
+      "operational": "Yes",
+      "lat": 17.31,
+      "lon": 76.81,
+      "elevation_m": 457,
+      "runways": []
+    },
+    {
+      "icao": "VOHS",
+      "iata": "HYD",
+      "wmo": "43128",
+      "name": "Rajiv Gandhi International Airport",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 17.2403,
+      "lon": 78.4294,
+      "elevation_m": 617,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 4260
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 4260
+        }
+      ]
+    },
+    {
+      "icao": "VOJV",
+      "iata": "VDY",
+      "wmo": "",
+      "name": "Jindal Vijaynagar Airport",
+      "city": "Ballari",
+      "state": "Karnataka",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 15.17,
+      "lon": 76.63,
+      "elevation_m": 524,
+      "runways": []
+    },
+    {
+      "icao": "VOKN",
+      "iata": "CNN",
+      "wmo": "",
+      "name": "Kannur International Airport",
+      "city": "Kannur",
+      "state": "Kerala",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 11.9167,
+      "lon": 75.5483,
+      "elevation_m": 102,
+      "runways": []
+    },
+    {
+      "icao": "VOKU",
+      "iata": "KJB",
+      "wmo": "",
+      "name": "Kurnool Airport",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 15.7003,
+      "lon": 78.0825,
+      "elevation_m": 305,
+      "runways": []
+    },
+    {
+      "icao": "VOMD",
+      "iata": "IXM",
+      "wmo": "",
+      "name": "Madurai International Airport",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 9.8345,
+      "lon": 78.0934,
+      "elevation_m": 141,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2285
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2285
+        }
+      ]
+    },
+    {
+      "icao": "VOML",
+      "iata": "IXE",
+      "wmo": "",
+      "name": "Mangaluru International Airport",
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 12.9613,
+      "lon": 74.89,
+      "elevation_m": 102,
+      "runways": []
+    },
+    {
+      "icao": "VOMM",
+      "iata": "MAA",
+      "wmo": "43279",
+      "name": "Chennai International Airport",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 12.9941,
+      "lon": 80.1709,
+      "elevation_m": 16,
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 3658
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 3658
+        }
+      ]
+    },
+    {
+      "icao": "VOMY",
+      "iata": "MYQ",
+      "wmo": "43284",
+      "name": "Mysuru Airport",
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 12.9613,
+      "lon": 74.89,
+      "elevation_m": 103,
+      "runways": [
+        {
+          "rwy": "06",
+          "heading": 60,
+          "lengthM": 2450
+        },
+        {
+          "rwy": "24",
+          "heading": 240,
+          "lengthM": 2450
+        }
+      ]
+    },
+    {
+      "icao": "VOPB",
+      "iata": "IXZ",
+      "wmo": "",
+      "name": "Veer Savarkar International Airport",
+      "city": "Port Blair",
+      "state": "Andaman & Nicobar (UT)",
+      "type": "International (CE)",
+      "operational": "Yes",
+      "lat": 11.641,
+      "lon": 92.7297,
+      "elevation_m": 16,
+      "runways": []
+    },
+    {
+      "icao": "VOPC",
+      "iata": "PNY",
+      "wmo": "",
+      "name": "Puducherry Airport",
+      "city": "Puducherry",
+      "state": "Puducherry (UT)",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 11.93,
+      "lon": 79.81,
+      "elevation_m": 6,
+      "runways": []
+    },
+    {
+      "icao": "VOPN",
+      "iata": "PUT",
+      "wmo": "",
+      "name": "Sri Sathya Sai Airport",
+      "city": "Puttaparthi",
+      "state": "Andhra Pradesh",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 14.1486,
+      "lon": 77.7917,
+      "elevation_m": 475,
+      "runways": []
+    },
+    {
+      "icao": "VORY",
+      "iata": "RJA",
+      "wmo": "",
+      "name": "Rajahmundry Airport",
+      "city": "Rajamahendravaram",
+      "state": "Andhra Pradesh",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 17.1104,
+      "lon": 81.8183,
+      "elevation_m": 46,
+      "runways": []
+    },
+    {
+      "icao": "VOSH",
+      "iata": "RQY",
+      "wmo": "",
+      "name": "Rashtrakavi Kuvempu Airport",
+      "city": "Shivamogga",
+      "state": "Karnataka",
+      "type": "State/Private",
+      "operational": "Yes",
+      "lat": 13.91,
+      "lon": 75.58,
+      "elevation_m": 616,
+      "runways": []
+    },
+    {
+      "icao": "VOSM",
+      "iata": "SXV",
+      "wmo": "",
+      "name": "Salem Airport",
+      "city": "Salem",
+      "state": "Tamil Nadu",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 11.7824,
+      "lon": 78.0644,
+      "elevation_m": 277,
+      "runways": []
+    },
+    {
+      "icao": "VOTK",
+      "iata": "TCR",
+      "wmo": "",
+      "name": "Thoothukudi Airport",
+      "city": "Thoothukkudi",
+      "state": "Tamil Nadu",
+      "type": "Domestic",
+      "operational": "Yes",
+      "lat": 8.7237,
+      "lon": 78.0261,
+      "elevation_m": 39,
+      "runways": []
+    },
+    {
+      "icao": "VOTP",
+      "iata": "TIR",
+      "wmo": "",
+      "name": "Tirupati Airport",
+      "city": "Tirupati",
+      "state": "Andhra Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 13.6325,
+      "lon": 79.5433,
+      "elevation_m": 107,
+      "runways": []
+    },
+    {
+      "icao": "VOTR",
+      "iata": "TRZ",
+      "wmo": "43344",
+      "name": "Tiruchirappalli International Airport",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 10.7654,
+      "lon": 78.7097,
+      "elevation_m": 88,
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2427
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2427
+        }
+      ]
+    },
+    {
+      "icao": "VOTV",
+      "iata": "TRV",
+      "wmo": "43371",
+      "name": "Thiruvananthapuram International Airport",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 8.4821,
+      "lon": 76.92,
+      "elevation_m": 4,
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 3374
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 3374
+        }
+      ]
+    },
+    {
+      "icao": "VOVI",
+      "iata": "VTZ",
+      "wmo": "",
+      "name": "Alluri Sitarama Raju International Airport",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "type": "International",
+      "operational": "Yes",
+      "lat": 17.7212,
+      "lon": 83.2245,
+      "elevation_m": 5,
+      "runways": []
+    },
+    {
+      "icao": "VOVZ",
+      "iata": "VTZ",
+      "wmo": "43149",
+      "name": "INS Dega",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "type": "Customs",
+      "operational": "Yes",
+      "lat": 17.7212,
+      "lon": 83.2245,
+      "elevation_m": 5,
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 3048
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 3048
+        }
+      ]
+    }
+  ],
+  "synop_stations": [
+    {
+      "wmo": "42492",
+      "wigos": "0-20000-0-42492",
+      "icao": "VEPT",
+      "iata": "PAT",
+      "name": "Patna (Jay Prakash Narayan Int'l)",
+      "state": "Bihar",
+      "district": "Patna",
+      "lat": 25.5913,
+      "lon": 85.088,
+      "elevationM": 52,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 2074
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 2074
+        }
+      ]
+    },
+    {
+      "wmo": "42591",
+      "wigos": "0-20000-0-42591",
+      "icao": "VEGY",
+      "iata": "GAY",
+      "name": "Gaya (Gaya International Airport)",
+      "state": "Bihar",
+      "district": "Gaya",
+      "lat": 24.7443,
+      "lon": 84.9512,
+      "elevationM": 116,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2286
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2286
+        }
+      ]
+    },
+    {
+      "wmo": "42391",
+      "wigos": "0-20000-0-42391",
+      "icao": "VEDH",
+      "iata": "DBR",
+      "name": "Darbhanga (Commercial Airport)",
+      "state": "Bihar",
+      "district": "Darbhanga",
+      "lat": 26.1969,
+      "lon": 85.9189,
+      "elevationM": 55,
+      "type": "Commercial Airport",
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "wmo": "42498",
+      "wigos": "0-20000-0-42498",
+      "icao": null,
+      "name": "Bhagalpur",
+      "state": "Bihar",
+      "district": "Bhagalpur",
+      "lat": 25.25,
+      "lon": 87.03,
+      "elevationM": 46,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42500",
+      "wigos": "0-20000-0-42500",
+      "icao": null,
+      "name": "Purnea",
+      "state": "Bihar",
+      "district": "Purnia",
+      "lat": 25.77,
+      "lon": 87.47,
+      "elevationM": 39,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42387",
+      "wigos": "0-20000-0-42387",
+      "icao": null,
+      "name": "Muzaffarpur",
+      "state": "Bihar",
+      "district": "Muzaffarpur",
+      "lat": 26.12,
+      "lon": 85.4,
+      "elevationM": 53,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42488",
+      "wigos": "0-20000-0-42488",
+      "icao": null,
+      "name": "Chapra",
+      "state": "Bihar",
+      "district": "Saran",
+      "lat": 25.78,
+      "lon": 84.73,
+      "elevationM": 57,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42588",
+      "wigos": "0-20000-0-42588",
+      "icao": null,
+      "name": "Dehri",
+      "state": "Bihar",
+      "district": "Rohtas",
+      "lat": 24.92,
+      "lon": 84.18,
+      "elevationM": 108,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42383",
+      "wigos": "0-20000-0-42383",
+      "icao": null,
+      "name": "Motihari",
+      "state": "Bihar",
+      "district": "East Champaran",
+      "lat": 26.67,
+      "lon": 84.92,
+      "elevationM": 66,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42395",
+      "wigos": "0-20000-0-42395",
+      "icao": null,
+      "name": "Forbesganj",
+      "state": "Bihar",
+      "district": "Araria",
+      "lat": 26.3,
+      "lon": 87.27,
+      "elevationM": 58,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42393",
+      "wigos": "0-20000-0-42393",
+      "icao": null,
+      "name": "Supaul",
+      "state": "Bihar",
+      "district": "Supaul",
+      "lat": 26.12,
+      "lon": 86.6,
+      "elevationM": 51,
+      "type": "Synoptic Observatory"
+    },
+    {
+      "wmo": "42499",
+      "wigos": "0-20000-0-42499",
+      "icao": null,
+      "name": "Sabour",
+      "state": "Bihar",
+      "district": "Bhagalpur",
+      "lat": 25.23,
+      "lon": 87.07,
+      "elevationM": 46,
+      "type": "Agromet Observatory"
+    },
+    {
+      "wmo": "42182",
+      "wigos": "0-20000-0-42182",
+      "icao": "VIDP",
+      "iata": "DEL",
+      "name": "Delhi (Indira Gandhi Int'l)",
+      "state": "Delhi",
+      "district": "South West Delhi",
+      "lat": 28.5562,
+      "lon": 77.1,
+      "elevationM": 237,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 3810
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 3810
+        },
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2816
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2816
+        },
+        {
+          "rwy": "11",
+          "heading": 110,
+          "lengthM": 4430
+        },
+        {
+          "rwy": "29",
+          "heading": 290,
+          "lengthM": 4430
+        }
+      ]
+    },
+    {
+      "wmo": "43057",
+      "wigos": "0-20000-0-43057",
+      "icao": "VABB",
+      "iata": "BOM",
+      "name": "Mumbai (Chhatrapati Shivaji Maharaj Int'l)",
+      "state": "Maharashtra",
+      "district": "Mumbai Suburban",
+      "lat": 19.0896,
+      "lon": 72.8656,
+      "elevationM": 14,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3445
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3445
+        },
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 2990
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 2990
+        }
+      ]
+    },
+    {
+      "wmo": "42809",
+      "wigos": "0-20000-0-42809",
+      "icao": "VECC",
+      "iata": "CCU",
+      "name": "Kolkata (Netaji Subhash Chandra Bose Int'l)",
+      "state": "West Bengal",
+      "district": "North 24 Parganas",
+      "lat": 22.652,
+      "lon": 88.4467,
+      "elevationM": 5,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "01R",
+          "heading": 10,
+          "lengthM": 3627
+        },
+        {
+          "rwy": "19L",
+          "heading": 190,
+          "lengthM": 3627
+        },
+        {
+          "rwy": "01L",
+          "heading": 10,
+          "lengthM": 3190
+        },
+        {
+          "rwy": "19R",
+          "heading": 190,
+          "lengthM": 3190
+        }
+      ]
+    },
+    {
+      "wmo": "43279",
+      "wigos": "0-20000-0-43279",
+      "icao": "VOMM",
+      "iata": "MAA",
+      "name": "Chennai International Airport",
+      "state": "Tamil Nadu",
+      "district": "Chennai",
+      "lat": 12.9941,
+      "lon": 80.1709,
+      "elevationM": 16,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 3658
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 3658
+        }
+      ]
+    },
+    {
+      "wmo": "43295",
+      "wigos": "0-20000-0-43295",
+      "icao": "VOBL",
+      "iata": "BLR",
+      "name": "Bengaluru (Kempegowda Int'l)",
+      "state": "Karnataka",
+      "district": "Bengaluru Rural",
+      "lat": 13.1986,
+      "lon": 77.7066,
+      "elevationM": 915,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09L",
+          "heading": 90,
+          "lengthM": 4000
+        },
+        {
+          "rwy": "27R",
+          "heading": 270,
+          "lengthM": 4000
+        }
+      ]
+    },
+    {
+      "wmo": "43128",
+      "wigos": "0-20000-0-43128",
+      "icao": "VOHS",
+      "iata": "HYD",
+      "name": "Hyderabad (Rajiv Gandhi Int'l)",
+      "state": "Telangana",
+      "district": "Ranga Reddy",
+      "lat": 17.2403,
+      "lon": 78.4294,
+      "elevationM": 617,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 4260
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 4260
+        }
+      ]
+    },
+    {
+      "wmo": "43353",
+      "wigos": "0-20000-0-43353",
+      "icao": "VOCI",
+      "iata": "COK",
+      "name": "Kochi (Cochin International Airport)",
+      "state": "Kerala",
+      "district": "Ernakulam",
+      "lat": 10.152,
+      "lon": 76.4019,
+      "elevationM": 9,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3400
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3400
+        }
+      ]
+    },
+    {
+      "wmo": "42647",
+      "wigos": "0-20000-0-42647",
+      "icao": "VAAH",
+      "iata": "AMD",
+      "name": "Ahmedabad (Sardar Vallabhbhai Patel Int'l)",
+      "state": "Gujarat",
+      "district": "Ahmedabad",
+      "lat": 23.0772,
+      "lon": 72.6347,
+      "elevationM": 58,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "05",
+          "heading": 50,
+          "lengthM": 3505
+        },
+        {
+          "rwy": "23",
+          "heading": 230,
+          "lengthM": 3505
+        }
+      ]
+    },
+    {
+      "wmo": "42475",
+      "wigos": "0-20000-0-42475",
+      "icao": "VEBI",
+      "iata": "VNS",
+      "name": "Varanasi (Lal Bahadur Shastri Int'l)",
+      "state": "Uttar Pradesh",
+      "district": "Varanasi",
+      "lat": 25.4522,
+      "lon": 82.8593,
+      "elevationM": 81,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2745
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2745
+        }
+      ]
+    },
+    {
+      "wmo": "42369",
+      "wigos": "0-20000-0-42369",
+      "icao": "VILK",
+      "iata": "LKO",
+      "name": "Lucknow (Chaudhary Charan Singh Int'l)",
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "lat": 26.7606,
+      "lon": 80.8893,
+      "elevationM": 123,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2744
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2744
+        }
+      ]
+    },
+    {
+      "wmo": "42348",
+      "wigos": "0-20000-0-42348",
+      "icao": "VIJP",
+      "iata": "JAI",
+      "name": "Jaipur International Airport",
+      "state": "Rajasthan",
+      "district": "Jaipur",
+      "lat": 26.8242,
+      "lon": 75.8122,
+      "elevationM": 385,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 3500
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 3500
+        }
+      ]
+    },
+    {
+      "wmo": "42410",
+      "wigos": "0-20000-0-42410",
+      "icao": "VEGT",
+      "iata": "GAU",
+      "name": "Guwahati (Lokpriya Gopinath Bordoloi Int'l)",
+      "state": "Assam",
+      "district": "Kamrup Metropolitan",
+      "lat": 26.1061,
+      "lon": 91.5859,
+      "elevationM": 49,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "02",
+          "heading": 20,
+          "lengthM": 3110
+        },
+        {
+          "rwy": "20",
+          "heading": 200,
+          "lengthM": 3110
+        }
+      ]
+    },
+    {
+      "wmo": "43371",
+      "wigos": "0-20000-0-43371",
+      "icao": "VOTV",
+      "iata": "TRV",
+      "name": "Thiruvananthapuram International Airport",
+      "state": "Kerala",
+      "district": "Thiruvananthapuram",
+      "lat": 8.4821,
+      "lon": 76.92,
+      "elevationM": 4,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 3374
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 3374
+        }
+      ]
+    },
+    {
+      "wmo": "43314",
+      "wigos": "0-20000-0-43314",
+      "icao": "VOCL",
+      "iata": "CCJ",
+      "name": "Kozhikode (Calicut International Airport)",
+      "state": "Kerala",
+      "district": "Malappuram",
+      "lat": 11.1368,
+      "lon": 75.9553,
+      "elevationM": 104,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2860
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2860
+        }
+      ]
+    },
+    {
+      "wmo": "43149",
+      "wigos": "0-20000-0-43149",
+      "icao": "VOVZ",
+      "iata": "VTZ",
+      "name": "Visakhapatnam International (INS Dega)",
+      "state": "Andhra Pradesh",
+      "district": "Visakhapatnam",
+      "lat": 17.7212,
+      "lon": 83.2245,
+      "elevationM": 5,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 3048
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 3048
+        }
+      ]
+    },
+    {
+      "wmo": "42971",
+      "wigos": "0-20000-0-42971",
+      "icao": "VEBS",
+      "iata": "BBI",
+      "name": "Bhubaneswar (Biju Patnaik Int'l)",
+      "state": "Odisha",
+      "district": "Khurda",
+      "lat": 20.2444,
+      "lon": 85.8178,
+      "elevationM": 42,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "01",
+          "heading": 10,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "19",
+          "heading": 190,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "wmo": "43192",
+      "wigos": "0-20000-0-43192",
+      "icao": "VAGO",
+      "iata": "GOI",
+      "name": "Goa (Dabolim International Airport)",
+      "state": "Goa",
+      "district": "South Goa",
+      "lat": 15.3808,
+      "lon": 73.8314,
+      "elevationM": 56,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "08",
+          "heading": 80,
+          "lengthM": 3458
+        },
+        {
+          "rwy": "26",
+          "heading": 260,
+          "lengthM": 3458
+        }
+      ]
+    },
+    {
+      "wmo": "42071",
+      "wigos": "0-20000-0-42071",
+      "icao": "VIAR",
+      "iata": "ATQ",
+      "name": "Amritsar (Sri Guru Ram Dass Jee Int'l)",
+      "state": "Punjab",
+      "district": "Amritsar",
+      "lat": 31.7096,
+      "lon": 74.7973,
+      "elevationM": 230,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "16",
+          "heading": 160,
+          "lengthM": 3658
+        },
+        {
+          "rwy": "34",
+          "heading": 340,
+          "lengthM": 3658
+        }
+      ]
+    },
+    {
+      "wmo": "42027",
+      "wigos": "0-20000-0-42027",
+      "icao": "VISR",
+      "iata": "SXR",
+      "name": "Srinagar (Sheikh ul-Alam Int'l)",
+      "state": "Jammu and Kashmir",
+      "district": "Budgam",
+      "lat": 33.9871,
+      "lon": 74.7741,
+      "elevationM": 1655,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "13",
+          "heading": 130,
+          "lengthM": 3688
+        },
+        {
+          "rwy": "31",
+          "heading": 310,
+          "lengthM": 3688
+        }
+      ]
+    },
+    {
+      "wmo": "43344",
+      "wigos": "0-20000-0-43344",
+      "icao": "VOTR",
+      "iata": "TRZ",
+      "name": "Tiruchirappalli International Airport",
+      "state": "Tamil Nadu",
+      "district": "Tiruchirappalli",
+      "lat": 10.7654,
+      "lon": 78.7097,
+      "elevationM": 88,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "09",
+          "heading": 90,
+          "lengthM": 2427
+        },
+        {
+          "rwy": "27",
+          "heading": 270,
+          "lengthM": 2427
+        }
+      ]
+    },
+    {
+      "wmo": "43284",
+      "wigos": "0-20000-0-43284",
+      "icao": "VOMY",
+      "iata": "IXE",
+      "name": "Mangaluru International Airport (Bajpe)",
+      "state": "Karnataka",
+      "district": "Dakshina Kannada",
+      "lat": 12.9613,
+      "lon": 74.89,
+      "elevationM": 103,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "06",
+          "heading": 60,
+          "lengthM": 2450
+        },
+        {
+          "rwy": "24",
+          "heading": 240,
+          "lengthM": 2450
+        }
+      ]
+    },
+    {
+      "wmo": "42867",
+      "wigos": "0-20000-0-42867",
+      "icao": "VANP",
+      "iata": "NAG",
+      "name": "Nagpur (Dr. Babasaheb Ambedkar Int'l)",
+      "state": "Maharashtra",
+      "district": "Nagpur",
+      "lat": 21.0922,
+      "lon": 79.0472,
+      "elevationM": 315,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "14",
+          "heading": 140,
+          "lengthM": 3200
+        },
+        {
+          "rwy": "32",
+          "heading": 320,
+          "lengthM": 3200
+        }
+      ]
+    },
+    {
+      "wmo": "43063",
+      "wigos": "0-20000-0-43063",
+      "icao": "VAPO",
+      "iata": "PNQ",
+      "name": "Pune International Airport (Lohegaon)",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "lat": 18.5822,
+      "lon": 73.9197,
+      "elevationM": 592,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "10",
+          "heading": 100,
+          "lengthM": 2539
+        },
+        {
+          "rwy": "28",
+          "heading": 280,
+          "lengthM": 2539
+        }
+      ]
+    },
+    {
+      "wmo": "42667",
+      "wigos": "0-20000-0-42667",
+      "icao": "VAID",
+      "iata": "IDR",
+      "name": "Indore (Devi Ahilya Bai Holkar Int'l)",
+      "state": "Madhya Pradesh",
+      "district": "Indore",
+      "lat": 22.7217,
+      "lon": 75.8011,
+      "elevationM": 564,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "07",
+          "heading": 70,
+          "lengthM": 2750
+        },
+        {
+          "rwy": "25",
+          "heading": 250,
+          "lengthM": 2750
+        }
+      ]
+    },
+    {
+      "wmo": "42398",
+      "wigos": "0-20000-0-42398",
+      "icao": "VEBD",
+      "iata": "IXB",
+      "name": "Bagdogra International Airport",
+      "state": "West Bengal",
+      "district": "Darjeeling",
+      "lat": 26.6812,
+      "lon": 88.3286,
+      "elevationM": 87,
+      "type": "International Airport",
+      "runways": [
+        {
+          "rwy": "18",
+          "heading": 180,
+          "lengthM": 2743
+        },
+        {
+          "rwy": "36",
+          "heading": 360,
+          "lengthM": 2743
+        }
+      ]
+    },
+    {
+      "wmo": "42754",
+      "wigos": "0-20000-0-42754",
+      "icao": "VERC",
+      "iata": "IXR",
+      "name": "Ranchi (Birsa Munda Airport)",
+      "state": "Jharkhand",
+      "district": "Ranchi",
+      "lat": 23.3143,
+      "lon": 85.3218,
+      "elevationM": 655,
+      "type": "Major Commercial Airport",
+      "runways": [
+        {
+          "rwy": "13",
+          "heading": 130,
+          "lengthM": 2748
+        },
+        {
+          "rwy": "31",
+          "heading": 310,
+          "lengthM": 2748
+        }
+      ]
+    },
+    {
+      "wmo": "42667",
+      "wigos": "0-20000-0-42667",
+      "icao": "VABP",
+      "iata": "BHO",
+      "name": "Bhopal (Raja Bhoj Airport)",
+      "state": "Madhya Pradesh",
+      "district": "Bhopal",
+      "lat": 23.2875,
+      "lon": 77.3378,
+      "elevationM": 523,
+      "type": "Major Commercial Airport",
+      "runways": [
+        {
+          "rwy": "12",
+          "heading": 120,
+          "lengthM": 2744
+        },
+        {
+          "rwy": "30",
+          "heading": 300,
+          "lengthM": 2744
+        }
+      ]
+    },
+    {
+      "wmo": "42111",
+      "wigos": "0-20000-0-42111",
+      "icao": "VIDN",
+      "iata": "DED",
+      "name": "Dehradun (Jolly Grant Airport)",
+      "state": "Uttarakhand",
+      "district": "Dehradun",
+      "lat": 30.1897,
+      "lon": 78.1803,
+      "elevationM": 558,
+      "type": "Major Commercial Airport",
+      "runways": [
+        {
+          "rwy": "08",
+          "heading": 80,
+          "lengthM": 2140
+        },
+        {
+          "rwy": "26",
+          "heading": 260,
+          "lengthM": 2140
+        }
+      ]
+    }
+  ]
+}

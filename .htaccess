@@ -1,0 +1,27 @@
+# Production .htaccess for WeatherX on Hostinger (Apache / LiteSpeed)
+
+<IfModule mod_headers.c>
+    # 1. Prevent Browser & LiteSpeed caching for live JSON / GeoJSON data feeds
+    <FilesMatch "\.(json|geojson)$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "Sat, 26 Jul 1997 05:00:00 GMT"
+    </FilesMatch>
+
+    # 2. Prevent HTML entrypoints from being aggressively cached so new asset ?v= tags load immediately
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+
+    # 3. Allow JS/CSS with must-revalidate so query string versioning (?v=...) works instantly
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# 4. Disable LiteSpeed Cache for dynamic PHP & JSON responses
+<IfModule LiteSpeed>
+    CacheDisable public /
+    CacheDisable private /
+</IfModule>

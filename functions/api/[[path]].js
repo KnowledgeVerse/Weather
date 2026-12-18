@@ -1,0 +1,85 @@
+/**
+ * Cloudflare Pages Function: Edge Proxy for /api/* -> Hostinger PHP Backend
+ *
+ * Set HOSTINGER_ORIGIN in Cloudflare Pages Dashboard:
+ *   Settings -> Environment Variables -> HOSTINGER_ORIGIN = https://your-hostinger-domain.com
+ */
+export async function onRequest(context) {
+  const { request, env } = context;
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With'
+      }
+    });
+  }
+
+  const hostingerOrigin = String(env.HOSTINGER_ORIGIN || '').trim().replace(/\/+$/, '');
+  if (!hostingerOrigin) {
+    return new Response(
+      JSON.stringify({
+        status: 'error',
+        message: 'HOSTINGER_ORIGIN environment variable is not configured in Cloudflare Pages.'
+      }),
+      {
+        status: 502,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
+        }
+      }
+    );
+  }
+
+  const incomingUrl = new URL(request.url);
+  const targetUrl = `${hostingerOrigin}${incomingUrl.pathname}${incomingUrl.search}`;
+
+  const fwdHeaders = new Headers();
+  const accept = request.headers.get('Accept');
+  const contentType = request.headers.get('Content-Type');
+  const userAgent = request.headers.get('User-Agent');
+  if (accept) fwdHeaders.set('Accept', accept);
+  if (contentType) fwdHeaders.set('Content-Type', contentType);
+  if (userAgent) fwdHeaders.set('User-Agent', userAgent);
+
+  const init = {
+    method: request.method,
+    headers: fwdHeaders,
+    redirect: 'follow'
+  };
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    init.body = request.body;
+  }
+
+  try {
+    const upstream = await fetch(targetUrl, init);
+    const respHeaders = new Headers(upstream.headers);
+    respHeaders.set('Access-Control-Allow-Origin', '*');
+    respHeaders.delete('X-Frame-Options');
+    respHeaders.delete('Content-Security-Policy');
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers: respHeaders
+    });
+  } catch (err) {
+    return new Response(
+      JSON.stringify({
+        status: 'error',
+        message: 'Upstream Hostinger API unreachable',
+        detail: String(err && err.message ? err.message : err)
+      }),
+      {
+        status: 502,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
+        }
+      }
+    );
+  }
+}
