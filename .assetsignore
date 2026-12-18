@@ -1,0 +1,15 @@
+api/
+functions/
+scripts/
+docs/
+tests/
+vendor/
+database/
+*.php
+*.py
+*.md
+worker.js
+wrangler.jsonc
+.git/
+.gitignore
+.htaccess

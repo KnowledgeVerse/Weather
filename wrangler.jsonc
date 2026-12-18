@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "weather",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/fetch_nova_lightning.php",
+      "/fetch_lightning.php",
+      "/cron_fetch_lightning.php"
+    ]
+  }
+}

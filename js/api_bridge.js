@@ -40,8 +40,8 @@
   const isLocalDev = !host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || loc.protocol === 'file:';
   const explicitHosts = Array.isArray(cfg.HOSTINGER_HOSTS) ? cfg.HOSTINGER_HOSTS.map(h => String(h).toLowerCase()) : [];
   const isHostingerOrigin = (configuredHost && host === configuredHost) || explicitHosts.includes(host);
-  const isPagesDev = host.endsWith('.pages.dev');
-  const useCloudflareProxy = !queryOverride && (cfg.CLOUDFLARE_MODE || 'proxy') === 'proxy' && isPagesDev;
+  const isGitHubPages = host.endsWith('.github.io');
+  const useCloudflareProxy = !queryOverride && (cfg.CLOUDFLARE_MODE || 'proxy') === 'proxy' && !isGitHubPages;
 
   // Empty string = same-origin (/api/*.php directly on Hostinger, localhost, or Cloudflare Pages Proxy)
   const API_BASE = (isLocalDev || isHostingerOrigin || useCloudflareProxy) ? '' : configuredOrigin;
