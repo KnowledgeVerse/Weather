@@ -32,5 +32,6 @@ data/.last_ildn_sync
 __pycache__/
 scratch/
 cmd.txt
+cmd.md
 *.bak
 *.tmp

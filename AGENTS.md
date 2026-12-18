@@ -1,4 +1,4 @@
-﻿# Agent Excellence & Decision Rules
+# Agent Excellence & Decision Rules
 
 ## 1. Quality & Best Standards Over Hasty Completion (à¤‰à¤šà¥à¤šà¤¤à¤® à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤”à¤° à¤¬à¥‡à¤¸à¥à¤Ÿ à¤ªà¥à¤°à¥ˆà¤•à¥à¤Ÿà¤¿à¤¸à¥‡à¤œ)
 - Whenever asked to suggest, design, or implement solutions:
@@ -14,3 +14,9 @@
   1. Major architectural forks (e.g., choosing between two fundamentally distinct methodologies).
   2. High-impact destructive operations (deleting data, breaking migrations).
   3. Irreconcilable ambiguity in requirements.
+
+## 3. GitHub Push Command Rule (`cmd for github`)
+- Whenever the user says **`cmd for github`** in any conversation in this workspace, ALWAYS provide BOTH:
+  1. **Option 1 — Separate Step-by-Step PowerShell Commands** (`git status`, `git add -A`, `git commit -m "<descriptive message>"`, `git push origin main`)
+  2. **Option 2 — Combined One-Line PowerShell Command** (`git status -s; git add -A; git commit -m "<descriptive message>"; git push origin main`)
+- Always tailor the commit message to the actual changes made in the workspace, and remind the user they can also double-click `push-to-github.cmd` (or run `.\push-to-github.cmd`).
