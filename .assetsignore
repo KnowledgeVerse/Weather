@@ -5,6 +5,9 @@ docs/
 tests/
 vendor/
 database/
+data/live_lightning*.json
+data/satellite_frames_cache.json
+data/nova_session.json
 *.php
 *.py
 *.md

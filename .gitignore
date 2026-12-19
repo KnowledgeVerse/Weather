@@ -24,6 +24,9 @@ data/dwr/
 data/model_cache/
 data/raster_cache/
 data/.last_ildn_sync
+data/live_lightning*.json
+data/satellite_frames_cache.json
+data/nova_session.json
 *.log
 
 # Local Tooling & Scratch

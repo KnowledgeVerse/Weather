@@ -17,9 +17,10 @@ const ROOT_PHP_ROUTES = new Set([
 export default {
   async fetch(request, env) {
     const incomingUrl = new URL(request.url);
+    const normalizedPath = incomingUrl.pathname.replace(/^\/(?:India|Bihar)(?=\/(?:api\/|fetch_(?:nova_)?lightning\.php|cron_fetch_lightning\.php))/i, '');
     const isPhpApiRoute =
-      incomingUrl.pathname.startsWith('/api/') ||
-      ROOT_PHP_ROUTES.has(incomingUrl.pathname);
+      normalizedPath.startsWith('/api/') ||
+      ROOT_PHP_ROUTES.has(normalizedPath);
 
     if (!isPhpApiRoute) {
       return env.ASSETS.fetch(request);
@@ -53,7 +54,7 @@ export default {
       );
     }
 
-    const targetUrl = `${hostingerOrigin}${incomingUrl.pathname}${incomingUrl.search}`;
+    const targetUrl = `${hostingerOrigin}${normalizedPath}${incomingUrl.search}`;
     const fwdHeaders = new Headers();
     const accept = request.headers.get('Accept');
     const contentType = request.headers.get('Content-Type');
@@ -65,7 +66,8 @@ export default {
     const init = {
       method: request.method,
       headers: fwdHeaders,
-      redirect: 'follow'
+      redirect: 'follow',
+      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined
     };
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       init.body = request.body;

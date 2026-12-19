@@ -3,6 +3,9 @@
   "name": "weather",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "vars": {
+    "HOSTINGER_ORIGIN": "https://biharmausam.com/swfc/Weather"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

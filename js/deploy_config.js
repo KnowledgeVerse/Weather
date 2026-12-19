@@ -13,7 +13,7 @@
     // Required for GitHub Pages and Cloudflare "direct" mode.
     // For Cloudflare "proxy" mode, you can set HOSTINGER_ORIGIN in Cloudflare Pages
     // Environment Variables instead (or set it here as fallback).
-    HOSTINGER_ORIGIN: '',
+    HOSTINGER_ORIGIN: 'https://biharmausam.com/swfc/Weather',
 
     // "proxy"  -> On Cloudflare Pages (*.pages.dev / custom domain), keep same-origin /api/*
     //             and let functions/api/[[path]].js proxy to Hostinger (zero CORS issues).
@@ -21,6 +21,6 @@
     CLOUDFLARE_MODE: 'proxy',
 
     // Optional explicit Hostinger hostnames where local relative PHP should always be used
-    HOSTINGER_HOSTS: []
+    HOSTINGER_HOSTS: ['biharmausam.com']
   }, global.WEATHERX_DEPLOY_CONFIG || {});
 })(window);
