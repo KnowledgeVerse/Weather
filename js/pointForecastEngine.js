@@ -68,7 +68,9 @@
   const Engine = {
     initialized: false,
     isOpen: false,
-    pickMode: true, // Always-on single click by default for seamless Windy UX
+    pickMode: true, // Default ON with green ring; 1st map click asks "Forecast for this location"
+    confirmedSession: false,
+    askPopup: null,
     customHeightPx: null,
     lat: 25.659,
     lon: 85.443,
@@ -633,21 +635,83 @@
       } catch (e) {}
     },
 
-    togglePickMode() {
-      this.pickMode = !this.pickMode;
+    closeAskPopup() {
+      if (this.askPopup && global.map) {
+        try { global.map.closePopup(this.askPopup); } catch (e) {}
+      }
+      this.askPopup = null;
+    },
+
+    showAskForecastPopup(lat, lon) {
+      if (!global.map || typeof global.L === 'undefined') {
+        this.open(lat, lon);
+        return;
+      }
+      this.dropPinOnMap(lat, lon);
+      this.closeAskPopup();
+
+      const coordText = `${toDMS(lat, true)}, ${toDMS(lon, false)}`;
+      const html = `
+        <div id="wxpfAskPopup" class="wxpf-ask-card">
+          <div class="wxpf-ask-head">
+            <span class="wxpf-ask-coords"><i class="fas fa-location-dot" style="color:#fde047;"></i> ${coordText}</span>
+            <button type="button" id="wxpfAskCloseBtn" class="wxpf-ask-close" title="Close">&times;</button>
+          </div>
+          <button type="button" id="wxpfAskConfirmBtn" class="wxpf-ask-btn">
+            <span class="wxpf-ask-chev"><i class="fas fa-chevron-down"></i></span>
+            <span>Forecast for this location</span>
+          </button>
+        </div>`;
+
+      this.askPopup = global.L.popup({
+        className: 'wxpf-ask-leaflet-popup',
+        closeButton: false,
+        autoPan: false,
+        offset: [0, -10]
+      })
+        .setLatLng([lat, lon])
+        .setContent(html)
+        .openOn(global.map);
+
+      setTimeout(() => {
+        const confirmBtn = document.getElementById('wxpfAskConfirmBtn');
+        const closeBtn = document.getElementById('wxpfAskCloseBtn');
+        if (confirmBtn) {
+          confirmBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            this.confirmedSession = true;
+            this.closeAskPopup();
+            this.open(lat, lon);
+          };
+        }
+        if (closeBtn) {
+          closeBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            this.closeAskPopup();
+          };
+        }
+      }, 0);
+    },
+
+    togglePickMode(forceState) {
+      this.pickMode = typeof forceState === 'boolean' ? forceState : !this.pickMode;
+      if (!this.pickMode) {
+        this.confirmedSession = false;
+        this.closeAskPopup();
+        if (this.isOpen) this.close();
+      }
       const btn = document.getElementById('btnTopPointForecast');
       if (btn) {
         btn.classList.toggle('active', this.pickMode);
         btn.style.boxShadow = this.pickMode ? '0 0 14px rgba(56,189,248,0.65)' : '';
       }
+      if (global.WindySearchToolsEngine && typeof global.WindySearchToolsEngine.syncPointForecastToggle === 'function') {
+        global.WindySearchToolsEngine.syncPointForecastToggle(this.pickMode);
+      }
       if (typeof global.showToast === 'function') {
         global.showToast(this.pickMode
-          ? '📍 Point Forecast Click: ON — Click any point on map to inspect 16-day forecast & Skew-T'
-          : '📍 Point Forecast Single-Click: OFF (Right-Click still works anytime)');
-      }
-      if (this.pickMode && !this.isOpen && global.map?.getCenter) {
-        const c = global.map.getCenter();
-        this.open(c.lat, c.lng);
+          ? '📍 Point Forecast: ON — Click any point on map to open forecast'
+          : '📍 Point Forecast: OFF — Map clicks free for Lightning / Radar inspection');
       }
     },
 
@@ -661,6 +725,10 @@
         if (global.WindySearchToolsEngine && (global.WindySearchToolsEngine.rulerActive || global.WindySearchToolsEngine.pickerActive)) return;
         // Skip only if user is actively drawing NWP TropicalTidbits sounding area box
         if (global.NumericalModelEngine && global.NumericalModelEngine.active && global.NumericalModelEngine.soundingActive) {
+          return;
+        }
+        if (!this.confirmedSession && !this.isOpen) {
+          this.showAskForecastPopup(e.latlng.lat, e.latlng.lng);
           return;
         }
         this.open(e.latlng.lat, e.latlng.lng);
@@ -752,6 +820,8 @@
         if (this[k]) { try { this[k].abort(); } catch (e) {} this[k] = null; }
       });
 
+      this.closeAskPopup();
+      this.confirmedSession = true;
       this.dropPinOnMap(this.lat, this.lon);
       if (global.WindySearchToolsEngine) {
         global.WindySearchToolsEngine.onPointSelected(this.lat, this.lon, this.placeName, {

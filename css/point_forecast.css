@@ -1146,3 +1146,90 @@
   display: none;
   min-width: 170px;
 }
+
+/* Windy-style 1st-click Floating "Forecast for this location" Prompt */
+.wxpf-ask-leaflet-popup .leaflet-popup-content-wrapper {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 12px;
+}
+.wxpf-ask-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+.wxpf-ask-leaflet-popup .leaflet-popup-tip {
+  background: rgba(30, 35, 42, 0.96);
+}
+.wxpf-ask-card {
+  background: rgba(30, 35, 42, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 8px 10px 9px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
+  min-width: 196px;
+}
+.wxpf-ask-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.wxpf-ask-coords {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.wxpf-ask-close {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.wxpf-ask-close:hover {
+  color: #ffffff;
+}
+.wxpf-ask-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+}
+.wxpf-ask-btn:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  transform: translateY(-1px);
+}
+.wxpf-ask-chev {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}

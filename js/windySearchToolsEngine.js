@@ -210,12 +210,19 @@
       const wrap = document.createElement('div');
       wrap.id = 'wxSearchBarWrap';
       wrap.innerHTML = `
-        <div class="wxsb-input-pill" id="wxsbInputPill">
-          <i class="fas fa-search" style="color:#64748b; font-size:13px;"></i>
-          <input type="text" id="wxSearchInput" placeholder="Search city, airport (VEPT), WMO..." autocomplete="off" />
-          <button type="button" class="wxsb-icon-btn" id="wxsbClearBtn" title="Clear search" style="display:none;"><i class="fas fa-times"></i></button>
-          <button type="button" class="wxsb-icon-btn" id="wxsbLocateBtn" title="Use my current location"><i class="fas fa-crosshairs"></i></button>
-          <button type="button" class="wxsb-icon-btn" id="wxsbMenuToggleBtn" title="Toggle Location Actions Menu"><i class="fas fa-sliders-h"></i></button>
+        <div class="wxsb-top-row">
+          <div class="wxsb-input-pill" id="wxsbInputPill">
+            <i class="fas fa-search" style="color:#64748b; font-size:13px;"></i>
+            <input type="text" id="wxSearchInput" placeholder="Search city, airport (VEPT), WMO..." autocomplete="off" />
+            <button type="button" class="wxsb-icon-btn" id="wxsbClearBtn" title="Clear search" style="display:none;"><i class="fas fa-times"></i></button>
+            <button type="button" class="wxsb-icon-btn" id="wxsbLocateBtn" title="Use my current location"><i class="fas fa-crosshairs"></i></button>
+            <button type="button" class="wxsb-icon-btn" id="wxsbMenuToggleBtn" title="Toggle Location Actions Menu"><i class="fas fa-sliders-h"></i></button>
+          </div>
+          <button type="button" class="wxsb-pf-toggle is-on" id="wxsbPointForecastToggleBtn" title="Point Forecast: ON (Click to disable map point forecast)" aria-pressed="true">
+            <span class="wxsb-pf-dot"></span>
+            <i class="fas fa-map-pin" style="font-size:11px;"></i>
+            <span>Point Fcst</span>
+          </button>
         </div>
 
         <div class="wxsb-dropdown" id="wxSearchDropdown">
@@ -311,7 +318,16 @@
       const clr = document.getElementById('wxsbClearBtn');
       const locBtn = document.getElementById('wxsbLocateBtn');
       const menuBtn = document.getElementById('wxsbMenuToggleBtn');
+      const pfToggleBtn = document.getElementById('wxsbPointForecastToggleBtn');
       const dd = document.getElementById('wxSearchDropdown');
+
+      if (pfToggleBtn) {
+        pfToggleBtn.onclick = () => {
+          if (global.PointForecastEngine && typeof global.PointForecastEngine.togglePickMode === 'function') {
+            global.PointForecastEngine.togglePickMode();
+          }
+        };
+      }
       const searchPane = document.getElementById('wxsbSearchPane');
       const ctxCard = document.getElementById('wxsbCtxCard');
 
@@ -1026,6 +1042,19 @@
     init() {
       this.ensureDOM();
       if (global.map) this.attachToMap(global.map);
+      if (global.PointForecastEngine) {
+        this.syncPointForecastToggle(global.PointForecastEngine.pickMode !== false);
+      }
+    },
+
+    syncPointForecastToggle(isOn) {
+      const btn = document.getElementById('wxsbPointForecastToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-on', !!isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.title = isOn
+        ? 'Point Forecast: ON (Click to disable on map)'
+        : 'Point Forecast: OFF (Click to enable on map)';
     }
   };
 
